@@ -1,29 +1,28 @@
-# ConteoVerde V20 · Catálogo maestro y controles de inventario
+# ConteoVerde V21 · Catálogo GitHub (hoja SAP)
 
-Sitio estático listo para GitHub Pages. Publica `index.html` en la raíz del repositorio (reemplazando el anterior). Los datos del inventario general y los conteos diarios anteriores se conservan en el almacenamiento del mismo navegador siempre que no se borren sus datos de sitio.
+## Publicación
+1. En tu repositorio GitHub, abre la **carpeta desde la que se publica GitHub Pages** (normalmente raíz `/` o `/docs`).
+2. Sube exactamente **dos archivos a la misma carpeta**: `index.html` y `Catalogo Micros_WOE.xlsx`. **Conserva el nombre, los espacios y las mayúsculas**.
+3. Haz *Commit changes* y abre la URL pública de GitHub Pages (no el enlace de visualización de GitHub).
+4. Recarga con Ctrl+Shift+R y abre **Catálogo**. Deben aparecer **1,904 artículos de la hoja SAP**.
+5. También puedes usar **↻ Actualizar desde GitHub**. Se lee una copia actualizada; la última copia válida se conserva en el navegador para uso sin conexión.
 
-## Catálogo maestro de SharePoint
+El catálogo debe ser legible como `https://TU-USUARIO.github.io/TU-REPOSITORIO/Catalogo%20Micros_WOE.xlsx` si GitHub Pages está publicado en la raíz del repositorio. La URL exacta varía si usas dominio personalizado o publicas desde `/docs`.
 
-La parte superior incluye **⌕ Catálogo**. Puedes buscar por nombre, SAP, SKU, SKU POS, código DIA y otros campos que existan en el Excel. Al agregar un artículo desde el catálogo maestro se guarda su origen **Catálogo nube**, se distingue en **morado** y conserva código SAP, familia, unidad, SKU, SKU POS, código DIA y los campos del Excel en los datos del navegador. En el reporte Excel se incluye Origen, SKU y SKU POS, y en PDF una marca de catálogo nube.
+**Si la página está en `/docs`**, sube ambos archivos a `/docs`. No pongas el Excel en otra carpeta sin cambiar la ruta interna del código.
 
-El vínculo SharePoint proporcionado por el usuario se abrió sin éxito desde el entorno de desarrollo. Al presionar **Actualizar desde SharePoint**, la aplicación intenta una descarga directa desde el enlace; **no puede superar los controles de acceso Microsoft 365 ni las restricciones CORS**. Si la descarga falla: presiona *Abrir Excel en SharePoint*, inicia sesión si es necesario, descarga el archivo Excel original y cárgalo con *Cargar Excel del catálogo*. Se conserva en IndexedDB del mismo dispositivo. **No hay sincronización automática garantizada con un SharePoint privado**. Para sincronizar de forma corporativa y sin subir cada archivo manualmente será necesario implementar Microsoft Graph con inicio de sesión de Microsoft Entra ID y los permisos adecuados, o un servicio corporativo de lectura aprobado.
+**No es necesario SharePoint.** La app lee el archivo desde su propio sitio GitHub Pages sin claves ni autenticación. Si todavía no está publicado, puedes cargarlo manualmente en el panel Catálogo.
 
-En el inventario general, buscar un artículo ausente del Excel inicial intenta consultar SharePoint una sola vez si todavía no hay catálogo local, y muestra coincidencias del catálogo maestro almacenado, siempre que esté actualizado; puedes seleccionar *Agregar*. Los nombres originales y los totales del inventario inicial no se sobrescriben. La búsqueda automática utiliza la última copia descargada o cacheada; no inventa datos.
+## Datos reconocidos
+- Hoja obligatoria: **SAP**, con columnas **ID WOE** (SAP), **Codigo DIA**, **Descripcion SAP** y **Fuente**. El archivo adjunto tiene **1,904 artículos SAP únicos**.
+- La hoja `Catalogo Micros` sirve únicamente para agregar metadatos (familia, nombre Micros, SKU referencia) cuando coincide exactamente el SAP. Los productos que existan solo en esta hoja **no se incorporan**.
+- La hoja SAP no contiene un campo llamado **SKU POS**. Si no aparece explícitamente en datos complementarios, el sistema no inventa su valor.
+- La unidad `PZA` es predeterminada cuando no existe una unidad explícita en la descripción. Verifica físicamente unidades especiales antes de contar.
 
-## Validación de fecha
+## Conteo
+Si buscas un artículo que no aparezca en el Excel inicial, la app lo busca en el catálogo publicado y te ofrece **Agregar**. Una vez confirmado aparece marcado en morado y participa en los reportes. La aplicación no sustituye tu inventario inicial.
 
-Al exportar el inventario general (Excel, PDF o Dictado), se compara la **fecha local del primer movimiento** (o la de importación cuando aún no hay movimientos) contra la **fecha actual del dispositivo**. En conteos diarios se compara la fecha de inicio de la sesión. Si no coincide, aparece advertencia y puedes decidir si continuar o cancelar. Esta comprobación no verifica contra servidores horarios externos y no detecta relojes de dispositivo manipulados.
+## Seguridad y mantenimiento
+Cuando subas una nueva versión del Excel **con el mismo nombre**, haz commit y pulsa **Actualizar desde GitHub** en la app. GitHub Pages puede tardar unos instantes en publicar los cambios.
 
-## Historial
-
-* Inventario general: últimos **30 movimientos** en el panel de actividad.
-* Cada artículo del inventario general: últimos **15 movimientos**.
-* Los registros históricos se conservan completos, no se recortan en el almacenamiento.
-
-## Pruebas recomendadas
-
-1. Carga tu inventario inicial `.xls` o `.xlsx`.
-2. Abre Catálogo y carga una copia real del Excel SharePoint. Busca por nombre y SAP y agrega un artículo ausente. Confirma que aparece morado y en PDF/Excel con origen.
-3. Registra 31 movimientos en productos y comprueba que solo aparecen los 30 más recientes del inventario; registra 16 movimientos en uno y comprueba que muestra 15.
-4. Cambia temporalmente la fecha de inicio de una sesión de pruebas en el almacenamiento local para verificar la advertencia de exportación. Restaura el reloj real del dispositivo antes de usar el sistema en producción.
-5. Verifica en tu teléfono la compatibilidad de fechas, descargas y permisos de SharePoint. Nunca compartas una copia del catálogo corporativo con personas sin autorización.
+**Atención**: GitHub Pages sirve esos archivos a quien tenga acceso a la página. Si el catálogo corporativo es confidencial, asegúrate de contar con autorización para publicarlo; una app estática sin autenticación no puede proteger el Excel.
