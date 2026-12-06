@@ -1,11 +1,17 @@
-# ConteoVerde V24.2 — Columna de conteo máximo ancho
+# ConteoVerde V25 · Conteo protagonista
 
-Esta versión prioriza el ancho de la columna **Conteo físico** al imprimir en formato carta vertical. La columna ocupa aproximadamente **12.4 cm del ancho de hoja** en PDF, comparados con 4.6 cm en la V24.1. Los nombres y categorías se ajustan en varias líneas.
+Cambios respecto a V24.2:
 
-**Se elimina el máximo de cinco páginas.** El PDF agrega las páginas que requiera; Excel queda configurado en papel carta vertical, ajustado a una página de ancho y sin límite de alto.
+- Resultados de búsqueda más compactos, desplazables dentro de un panel pequeño.
+- En móvil y tablet, el panel de búsqueda permanece arriba mientras recorres el Paso 3.
+- Al tocar un resultado, se oculta el teclado de búsqueda y se coloca el panel de contabilización a la vista.
+- Cuando se escribe la cantidad, se compacta el panel superior a un solo campo de búsqueda, dejando más espacio a Sumar, Restar y conteos rápidos.
+- En escritorio, el panel de resultados pasa a ser más estrecho y el Paso 3 más ancho.
+- El cambio también se aplica a los conteos diarios de Alimentos, Leches y Vasos.
+- Conserva el modo oscuro, catálogo de GitHub, Excel de stock y reportes anteriores.
 
-## Instalación en GitHub Pages
-Reemplaza `index.html` de la V24.1 por el nuevo. Conserva `Catalogo Micros_WOE.xlsx` en la carpeta publicada. Actualiza con Ctrl + Shift + R.
+## Publicación en GitHub Pages
 
-## Uso
-Carga el Excel de inventario, pulsa **Conteo físico**, elige ordenar por SAP, Familia o Nombre y descarga PDF o Excel. Ningún formato modifica las cantidades digitales.
+Sustituye `index.html` por el contenido de esta carpeta. Conserva `Catalogo Micros_WOE.xlsx` en la misma carpeta que `index.html` (incluido en el ZIP). Actualiza la página con Ctrl+Shift+R.
+
+El comportamiento de desplazamiento depende de la versión del navegador y del teclado del dispositivo, especialmente en iOS.
