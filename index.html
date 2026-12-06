@@ -372,6 +372,111 @@
 }
 :root[data-theme="dark"] .work-grid>.catalog-panel{box-shadow:0 7px 22px rgba(0,0,0,.38)}
 
+
+/* V26 · Navegación centralizada y pantalla operativa más despejada. */
+.topbar{min-height:70px;height:70px;padding-inline:clamp(16px,4vw,55px);flex-wrap:nowrap}
+.topbar-actions.cv-menu-only{width:auto;flex:0 0 auto;flex-wrap:nowrap;justify-content:flex-end;gap:0}
+.cv-menu-only .daily-menu-button{font-size:13px!important;padding:10px 17px!important;min-height:41px;white-space:nowrap;flex:0 0 auto}
+.daily-drawer{padding:18px 16px 20px;gap:0;width:min(380px,94vw)}
+.daily-drawer-head{margin-bottom:11px}
+.daily-drawer-head h2{font-size:20px}
+.daily-drawer .daily-nav-link{padding:10px 11px;margin:0 0 7px;font-size:12px;border-radius:10px;min-height:51px}
+.daily-drawer .daily-nav-link .daily-nav-icon{min-width:30px;width:30px;height:30px;font-size:16px}
+.daily-drawer .daily-nav-link small{font-size:10px;margin-top:3px}
+.daily-submenu-toggle{gap:9px}
+.daily-chevron{font-size:19px;align-self:center;margin-left:auto;transition:transform .2s ease}
+.daily-submenu-toggle[aria-expanded="true"] .daily-chevron{transform:rotate(180deg)}
+.daily-submenu{padding:5px 0 7px 14px;border-left:2px solid #91cdb0;margin:0 0 8px 16px}
+.daily-submenu[hidden]{display:none!important}
+.daily-drawer .daily-submenu .daily-nav-link{min-height:45px;padding:7px 9px;margin-bottom:5px}
+.daily-drawer .cv-drawer-section-title{padding:9px 2px 7px;margin:0}
+.cv-drawer-tools{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.cv-drawer-tools>.button{width:100%;min-height:41px;padding:8px 7px;text-align:center;white-space:normal;line-height:1.25;font-size:11px}
+.cv-drawer-tools>.button:disabled{opacity:.43;cursor:not-allowed}
+.cv-drawer-tools>.physical-top-button,.cv-drawer-tools>.catalog-top-button{color:var(--accent)!important;background:var(--card)!important;border-color:#bbdcca!important}
+:root[data-theme="dark"] .cv-drawer-tools>.physical-top-button,:root[data-theme="dark"] .cv-drawer-tools>.catalog-top-button{color:var(--ink)!important;background:#274336!important;border-color:#486a58!important}
+.cv-drawer-finish{display:flex;flex-direction:column;gap:8px;grid-column:1/-1;padding-top:8px;border-top:1px solid var(--line)}
+.cv-drawer-finish[hidden]{display:none!important}
+.cv-drawer-timer-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.cv-drawer-finish #finalize-btn{width:100%;min-height:42px;font-size:12px}
+.cv-drawer-finish .session-tag{font-size:10px;max-width:135px}
+.daily-drawer-foot{font-size:10px;line-height:1.4;padding-top:11px;margin-top:10px}
+/* Resumen compacto tanto en conteo general como diario. */
+.summary-grid{gap:7px;margin-bottom:11px}
+.summary-grid .stat-card{min-height:74px;padding:9px 11px 8px;border-radius:11px;box-shadow:0 4px 12px rgba(21,57,39,.03)}
+.summary-grid .stat-header{font-size:10px;line-height:1.25;gap:4px}
+.summary-grid .stat-icon{width:23px;height:23px;font-size:12px;border-radius:7px}
+.summary-grid .stat-value{font-size:24px;line-height:1.08;margin-top:4px}
+.summary-grid .stat-detail{font-size:9px;margin-top:3px}
+.summary-grid .progress-track{height:5px;margin-top:7px}
+/* Paso 02 flexible según número de resultados y tamaño de pantalla. */
+.work-grid{grid-template-columns:minmax(310px,.92fr) minmax(390px,1.18fr);gap:13px;align-items:start}
+.work-grid>.catalog-panel,.daily-main .work-grid>.catalog-panel{min-height:0;align-self:start}
+.work-grid>.catalog-panel .product-list,.daily-main .work-grid>.catalog-panel .product-list{height:auto;min-height:0;max-height:min(49dvh,510px);overflow-y:auto;overscroll-behavior:contain;flex:0 1 auto}
+.work-grid>.catalog-panel .product-item,.daily-main .work-grid>.catalog-panel .product-item{min-height:52px;padding:9px 13px}
+.work-grid>.catalog-panel .product-item-name,.daily-main .work-grid>.catalog-panel .product-item-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;max-height:none;line-height:1.4;overflow:hidden}
+.work-grid>.catalog-panel .cloud-suggestions{max-height:min(25dvh,200px);overflow:auto;overscroll-behavior:contain}
+/* Selector de unidad poco invasivo (sin perder su funcionalidad). */
+.work-grid>.detail-panel .unit-picker{display:grid;grid-template-columns:minmax(75px,0.8fr) minmax(0,1.4fr);align-items:center;gap:8px;margin:5px 0 7px}
+.work-grid>.detail-panel .unit-picker label,.work-grid>.detail-panel .unit-picker-label{font-size:9px;line-height:1.3;letter-spacing:.25px}
+.work-grid>.detail-panel .unit-picker select,.work-grid>.detail-panel .fixed-unit{width:100%;min-height:32px;font-size:11px;padding:5px 8px;line-height:1.25;border-radius:7px}
+.work-grid>.detail-panel .unit-explanation{font-size:10px;line-height:1.35;margin:0 0 10px}
+/* Últimos 30 movimientos: tabla con encabezado fijo y scroll en ambos sentidos. */
+.recent-panel .recent-title{padding:12px 16px;gap:9px}
+.recent-panel .recent-title h2{font-size:17px}
+.recent-panel .recent-content{padding:0 14px 12px}
+.cv-history-scroll{width:100%;max-height:220px;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;border:1px solid var(--line);border-radius:9px}
+.cv-history-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cv-history-table{width:100%;min-width:630px;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:11px;color:var(--ink)}
+.cv-history-table thead{position:sticky;top:0;z-index:2}
+.cv-history-table th{text-align:left;padding:9px 10px;background:var(--mint2);color:var(--green);font-size:10px;white-space:nowrap;border-bottom:1px solid var(--line)}
+.cv-history-table td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:middle;line-height:1.3;overflow-wrap:anywhere}
+.cv-history-table tbody tr:last-child td{border-bottom:0}
+.cv-history-table th:nth-child(1),.cv-history-table td:nth-child(1){width:105px}
+.cv-history-table th:nth-child(2),.cv-history-table td:nth-child(2){width:70px}
+.cv-history-table th:nth-child(4),.cv-history-table td:nth-child(4){width:85px;text-align:right;font-variant-numeric:tabular-nums}
+.cv-history-table th:nth-child(5),.cv-history-table td:nth-child(5){width:74px}
+.cv-history-product strong{display:block;font-weight:700}
+.cv-history-product small{display:block;color:var(--muted);font-size:9px}
+.cv-history-qty{font-weight:800;color:var(--accent)}
+.cv-history-qty.negative{color:#b5363d}
+.cv-history-time{white-space:nowrap;color:var(--muted);font-size:10px}
+:root[data-theme="dark"] .cv-history-table th{background:#234a38;color:#dcf9e7}
+:root[data-theme="dark"] .cv-history-table td{border-color:var(--line)}
+:root[data-theme="dark"] .daily-submenu{border-left-color:#456f54}
+@media(max-width:980px){
+  .work-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+  .work-grid>.catalog-panel .product-list,.daily-main .work-grid>.catalog-panel .product-list{height:auto;min-height:0;max-height:min(35dvh,290px);flex:0 1 auto}
+  .work-grid>.catalog-panel .product-item,.daily-main .work-grid>.catalog-panel .product-item{padding:8px 11px;min-height:52px}
+  .work-grid>.catalog-panel .product-item-name,.daily-main .work-grid>.catalog-panel .product-item-name{-webkit-line-clamp:2;line-clamp:2;max-height:38px;font-size:11px}
+  body.cv-search-focused .work-grid>.catalog-panel .product-list{max-height:min(25dvh,160px)}
+  body.cv-counter-active:not(.cv-search-focused):not(.cv-amount-focused) .work-grid>.catalog-panel .product-list{max-height:min(19dvh,140px)}
+  body.cv-amount-focused .work-grid>.catalog-panel .product-list{display:none}
+  .cv-history-scroll{max-height:207px}
+  .recent-panel .recent-title{align-items:center}
+  .cv-menu-only .daily-menu-button{font-size:13px!important;flex:0 0 auto!important}
+}
+@media(max-width:640px){
+  .topbar{height:64px;min-height:64px;padding:9px 14px}
+  .topbar .brand{gap:9px}
+  .topbar .brand-mark{width:27px;height:27px}
+  .topbar .brand strong{font-size:18px}
+  .topbar .brand-overline{font-size:8px}
+  .summary-grid{gap:6px;margin-bottom:9px}
+  .summary-grid .stat-card{min-height:65px;padding:7px 9px;border-radius:9px}
+  .summary-grid .stat-header{font-size:9px}
+  .summary-grid .stat-value{font-size:21px;margin-top:3px}
+  .summary-grid .stat-detail{font-size:8px}
+  .summary-grid .stat-icon{width:19px;height:19px;font-size:11px}
+  .main-container{padding-top:13px}
+  .intro{margin-bottom:14px}
+  .intro h1{font-size:clamp(24px,7vw,30px)}
+  .intro-description{font-size:11px;margin-top:6px}
+  .recent-panel .recent-title h2{font-size:15px}
+  .recent-panel #reset-btn{font-size:10px;max-width:105px;text-align:right}
+  .work-grid>.detail-panel .unit-picker{grid-template-columns:minmax(72px,.8fr) minmax(0,1.35fr)}
+}
+
 </style>
 </head>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('conteoverde_theme_v23')==='dark'?'dark':'light'}catch(_){document.documentElement.dataset.theme='light'}</script>
@@ -383,6 +488,7 @@
   function updateFocus(){
     const id=document.activeElement?.id;
     document.body.classList.toggle('cv-search-focused',id==='search-input'||id==='daily-search');
+     if(id==='search-input'||id==='daily-search')document.body.classList.remove('cv-counter-active');
     document.body.classList.toggle('cv-amount-focused',id==='amount-input'||id==='daily-amount');
   }
   function alignSearch(){
@@ -423,6 +529,7 @@
   });
   window.addEventListener('resize',()=>{if(document.body.classList.contains('cv-amount-focused'))requestAnimationFrame(ensureAmountVisible)});
   window.cvFocusCounter=function(mode){
+    document.body.classList.add('cv-counter-active');
     const search=document.getElementById(mode==='daily'?'daily-search':'search-input');
     if(document.activeElement===search)search.blur();
     document.body.classList.remove('cv-search-focused');
@@ -444,14 +551,7 @@
         <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
         <div><span class="brand-overline">HERRAMIENTAS DE OPERACIÓN</span><strong>Conteo<span class="brand-accent">Verde</span></strong></div>
       </div>
-      <div class="topbar-actions">
-        <span class="connection-pill"><span class="small-dot"></span> Datos en este dispositivo</span>
-        <button class="button button-subtle theme-toggle" type="button" id="theme-toggle" aria-label="Activar modo oscuro" aria-pressed="false" title="Cambiar apariencia clara u oscura">☾ Oscuro</button>
-        <button class="button button-subtle physical-top-button" type="button" id="physical-open" disabled title="Generar una lista para conteo físico a partir del Excel de stock">▤ Conteo físico</button>
-        <button class="button button-subtle catalog-top-button" id="cloud-open" type="button" title="Consultar el catálogo maestro de productos">⌕ Catálogo</button>
-        <button class="button button-subtle" id="merge-shortcut" type="button" title="Sumar reportes de varios participantes">Σ Sumar Conteos</button>
-        <button class="button button-subtle" id="merch-upload-btn" type="button" title="Actualizar equivalencias SAP y SKU POS desde PDF o Excel">↥ Actualizar lista Merch</button>
-        <button class="button button-subtle" id="change-file-btn" type="button" disabled> <span class="button-icon">↥</span> Cambiar Excel</button>
+      <div class="topbar-actions cv-menu-only">
         <button class="button button-subtle daily-menu-button" id="daily-menu-button" type="button" aria-haspopup="true" aria-controls="daily-drawer" aria-expanded="false">☰ Menú</button>
       </div>
     </header>
@@ -459,18 +559,11 @@
     <main class="main-container" id="main-container">
       <section class="intro">
         <div>
-          <p class="eyebrow"><span class="eyebrow-line"></span> INVENTARIOS / CONTROL DE EXISTENCIAS <span class="version-tag">V25 · CONTEO PROTAGONISTA</span></p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> INVENTARIOS / CONTROL DE EXISTENCIAS <span class="version-tag">V26 · MENÚ Y CONTEO OPTIMIZADO</span></p>
           <h1>Tu inventario, <em>bajo control.</em></h1>
           <p class="intro-description">Cuenta en piezas por defecto o en la unidad indicada en el Excel. El cronómetro inicia con el primer conteo y puede pausarse.</p>
         </div>
-        <div class="intro-actions" id="hero-actions" hidden>
-          <div class="timer-widget" id="timer-widget" role="timer" aria-label="Tiempo dedicado al conteo" title="Inicia con el primer movimiento y se detiene al finalizar el inventario">
-            <span aria-hidden="true">◷</span><strong id="timer-display">00:00:00</strong>
-            <button type="button" id="timer-toggle" title="Pausar cronómetro" aria-label="Pausar cronómetro" hidden>Ⅱ</button>
-          </div>
-          <div id="session-tag" class="session-tag"></div>
-          <button id="finalize-btn" type="button" class="button button-primary"><span aria-hidden="true">▣</span> Finalizar inventario <span aria-hidden="true">↗</span></button>
-        </div>
+
       </section>
 
       <div id="import-message" class="import-message" role="status" aria-live="polite" hidden></div>
@@ -555,16 +648,37 @@
   <div class="daily-drawer-shade" id="daily-drawer-shade" hidden></div>
   <aside class="daily-drawer" id="daily-drawer" role="navigation" aria-label="Menú lateral de ConteoVerde">
     <div class="daily-drawer-head"><h2>Menú</h2><button type="button" id="daily-drawer-close" aria-label="Cerrar menú">✕</button></div>
-    <button type="button" class="daily-nav-link current" id="daily-drawer-general"><span class="daily-nav-icon">▦</span><span>Inventario general<small>Excel · PDF · Dictado · Sumar Conteos</small></span></button>
-    <p class="micro-label">CONTEO DIARIO</p>
-    <button type="button" class="daily-nav-link" id="daily-drawer-alimentos"><span class="daily-nav-icon">🥐</span><span>Alimentos<small>41 artículos · Fechas de caducidad</small></span></button>
-    <button type="button" class="daily-nav-link" id="daily-drawer-leches"><span class="daily-nav-icon">🥛</span><span>Leches<small>10 artículos · Conteo de existencias</small></span></button>
-    <button type="button" class="daily-nav-link" id="daily-drawer-vasos"><span class="daily-nav-icon">🥤</span><span>Vasos<small>Reconocimiento desde Excel · Vasos operativos</small></span></button>
-    <button type="button" class="daily-nav-link" id="daily-drawer-classification"><span class="daily-nav-icon">◎</span><span>Revisar clasificación<small>Alimentos, Leches y Vasos · Corrección manual por SAP</small></span></button>
-    <p class="daily-drawer-foot">Cada tipo de conteo guarda sus propios registros en este navegador. Exportación diaria únicamente en PDF.</p>
+    <button type="button" class="daily-nav-link current" id="daily-drawer-general"><span class="daily-nav-icon">▦</span><span>Inventario general<small>Volver al conteo de stock</small></span></button>
+    <button type="button" class="daily-nav-link daily-submenu-toggle" id="daily-submenu-toggle" aria-controls="daily-submenu" aria-expanded="false"><span class="daily-nav-icon">▤</span><span>Conteos diarios<small>Alimentos · Leches · Vasos</small></span><span class="daily-chevron" aria-hidden="true">⌄</span></button>
+    <div id="daily-submenu" class="daily-submenu" hidden>
+      <button type="button" class="daily-nav-link" id="daily-drawer-alimentos"><span class="daily-nav-icon">🥐</span><span>Alimentos<small>Fechas de caducidad</small></span></button>
+      <button type="button" class="daily-nav-link" id="daily-drawer-leches"><span class="daily-nav-icon">🥛</span><span>Leches<small>Conteo de existencias</small></span></button>
+      <button type="button" class="daily-nav-link" id="daily-drawer-vasos"><span class="daily-nav-icon">🥤</span><span>Vasos<small>Vasos operativos</small></span></button>
+      <button type="button" class="daily-nav-link" id="daily-drawer-classification"><span class="daily-nav-icon">◎</span><span>Revisar clasificación<small>Editar categoría por SAP</small></span></button>
+    </div>
+    <p class="micro-label cv-drawer-section-title">HERRAMIENTAS</p>
+    <div class="cv-drawer-tools" id="cv-drawer-tools">
+      <button class="button button-outline physical-top-button" type="button" id="physical-open" disabled>▤ Conteo físico</button>
+      <button class="button button-outline catalog-top-button" type="button" id="cloud-open">⌕ Catálogo maestro</button>
+      <button class="button button-outline" id="merge-shortcut" type="button">Σ Sumar Conteos</button>
+      <button class="button button-outline" id="merch-upload-btn" type="button">↥ Actualizar lista Merch</button>
+      <button class="button button-outline" id="change-file-btn" type="button" disabled><span class="button-icon">↥</span> Cambiar Excel</button>
+      <button class="button button-outline theme-toggle" type="button" id="theme-toggle" aria-label="Activar modo oscuro" aria-pressed="false">☾ Oscuro</button>
+      <div class="cv-drawer-finish" id="hero-actions" hidden>
+        <div class="cv-drawer-timer-row">
+          <div class="timer-widget" id="timer-widget" role="timer" aria-label="Tiempo dedicado al conteo" title="Inicia con el primer movimiento y se detiene al finalizar el inventario">
+            <span aria-hidden="true">◷</span><strong id="timer-display">00:00:00</strong>
+            <button type="button" id="timer-toggle" title="Pausar cronómetro" aria-label="Pausar cronómetro" hidden>Ⅱ</button>
+          </div>
+          <div id="session-tag" class="session-tag"></div>
+        </div>
+        <button id="finalize-btn" type="button" class="button button-primary"><span aria-hidden="true">▣</span> Finalizar inventario <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+    <p class="daily-drawer-foot"><span class="small-dot"></span> Los registros se guardan en este dispositivo. Los conteos diarios se exportan solo en PDF.</p>
   </aside>
   <main id="daily-main" class="main-container daily-main" hidden>
-    <div class="intro"><div class="daily-top-title"><div id="daily-mode-icon" class="daily-large-icon">🥐</div><div><p class="eyebrow">CONTEOVERDE / CONTEO DIARIO <span class="version-tag">V25</span></p><h1 id="daily-mode-title">Conteo diario</h1><p class="intro-description" id="daily-mode-label">Control de existencias</p></div></div><button class="button button-outline" type="button" id="daily-home">← Inventario general</button></div>
+    <div class="intro"><div class="daily-top-title"><div id="daily-mode-icon" class="daily-large-icon">🥐</div><div><p class="eyebrow">CONTEOVERDE / CONTEO DIARIO <span class="version-tag">V26</span></p><h1 id="daily-mode-title">Conteo diario</h1><p class="intro-description" id="daily-mode-label">Control de existencias</p></div></div><button class="button button-outline" type="button" id="daily-home">← Inventario general</button></div>
     <div id="daily-notice" class="daily-notice" role="status" hidden></div>
     <section id="daily-create" class="daily-setup" hidden>
       <p class="micro-label">PASO 01 · IDENTIFICAR AL RESPONSABLE</p>
@@ -2550,11 +2664,12 @@ root.MerchReader={read:readMerch,readPdf,fromRows};
   function renderRecent() {
     const rows = [...state.actions].reverse().slice(0,30);
     if (!rows.length) { $('recent-content').innerHTML = '<p class="empty-note">Los movimientos que registres aparecerán aquí.</p>'; return; }
-    $('recent-content').innerHTML = rows.map(a => {
+    const body = rows.map(a => {
       const p = productById(a.productId);
       if (!p) return '';
-      return `<div class="recent-row"><div><strong>${safe(p.name || p.description)}</strong><small>${p.code ? `SAP ${safe(p.code)} · ` : ''}${safe(p.family)}</small></div><span class="recent-qty ${a.milli < 0 ? 'negative' : ''}">${a.milli < 0 ? '−' : '+'} ${quantity(Math.abs(a.milli))} ${safe(unitText(p,a.unitKey))}</span><time class="recent-time">${safe(dateShort(a.at))}</time></div>`;
+      return `<tr><td class="cv-history-time">${safe(dateShort(a.at))}</td><td class="cv-history-sap">${safe(p.code || '—')}</td><td class="cv-history-product"><strong>${safe(p.name || p.description)}</strong><small>${safe(p.family)}</small></td><td class="cv-history-qty ${a.milli < 0 ? 'negative' : ''}">${a.milli < 0 ? '−' : '+'} ${quantity(Math.abs(a.milli))}</td><td>${safe(unitText(p,a.unitKey))}</td></tr>`;
     }).join('');
+    $('recent-content').innerHTML = `<div class="cv-history-scroll" tabindex="0" role="region" aria-label="Tabla desplazable con los últimos 30 movimientos"><table class="cv-history-table"><thead><tr><th scope="col">Fecha / hora</th><th scope="col">SAP</th><th scope="col">Artículo</th><th scope="col">Movimiento</th><th scope="col">Unidad</th></tr></thead><tbody>${body}</tbody></table></div>`;
   }
   function render() {
     $('setup-section').hidden = Boolean(state);
@@ -3138,7 +3253,17 @@ root.ConteoVerdeClassifier={classify,categories};
   const isToday = exp => !!exp && exp<localDay();
   function notice(text,err=false){const t=$('daily-notice');t.textContent=text;t.classList.toggle('error',err);t.hidden=false;clearTimeout(notice.timeout);notice.timeout=setTimeout(()=>{t.hidden=true;},5500);}
   function closeDrawer(){ $('daily-drawer').classList.remove('open'); $('daily-drawer-shade').hidden=true; $('daily-menu-button').setAttribute('aria-expanded','false'); }
-  function openDrawer(){lastFocus=document.activeElement;$('daily-drawer-shade').hidden=false;$('daily-drawer').classList.add('open');$('daily-menu-button').setAttribute('aria-expanded','true');$('daily-drawer-close').focus();}
+  function toggleDailySubmenu(force){
+    const opened = typeof force==='boolean'?force: $('daily-submenu').hidden;
+    $('daily-submenu').hidden=!opened;
+    $('daily-submenu-toggle').setAttribute('aria-expanded', String(opened));
+  }
+  function openDrawer(){
+    lastFocus=document.activeElement;
+    $('daily-drawer-shade').hidden=false;$('daily-drawer').classList.add('open');$('daily-menu-button').setAttribute('aria-expanded','true');
+    toggleDailySubmenu(!!mode);
+    $('daily-drawer-close').focus();
+  }
   function showMode(key){
     if(key!==null && !TYPES[key])return;
     mode=key;selectedProduct=null;expiryById={};selectedUnit='piece';statusFilter='all';
@@ -3365,6 +3490,10 @@ root.ConteoVerdeClassifier={classify,categories};
   }
   function wire(){
     $('daily-menu-button').addEventListener('click',openDrawer);
+    $('daily-submenu-toggle').addEventListener('click',()=>toggleDailySubmenu());
+    $('cv-drawer-tools').addEventListener('click',e=>{
+      if(e.target.closest('button') && e.target.closest('button').id!=='timer-toggle')closeDrawer();
+    },true);
     $('daily-drawer-close').addEventListener('click',closeDrawer);
     $('daily-drawer-shade').addEventListener('click',closeDrawer);
     $('daily-drawer-general').addEventListener('click',()=>showMode(null));

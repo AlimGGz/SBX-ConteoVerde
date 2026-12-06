@@ -1,17 +1,13 @@
-# ConteoVerde V25 · Conteo protagonista
+# ConteoVerde V26 — Menú y zona de conteo optimizados
 
-Cambios respecto a V24.2:
+**Publicación:** coloca `index.html`, `Catalogo Micros_WOE.xlsx` y `.nojekyll` en la misma carpeta de GitHub Pages.
 
-- Resultados de búsqueda más compactos, desplazables dentro de un panel pequeño.
-- En móvil y tablet, el panel de búsqueda permanece arriba mientras recorres el Paso 3.
-- Al tocar un resultado, se oculta el teclado de búsqueda y se coloca el panel de contabilización a la vista.
-- Cuando se escribe la cantidad, se compacta el panel superior a un solo campo de búsqueda, dejando más espacio a Sumar, Restar y conteos rápidos.
-- En escritorio, el panel de resultados pasa a ser más estrecho y el Paso 3 más ancho.
-- El cambio también se aplica a los conteos diarios de Alimentos, Leches y Vasos.
-- Conserva el modo oscuro, catálogo de GitHub, Excel de stock y reportes anteriores.
+## Cambios visuales
+- Encabezado simplificado: botón Menú. Dentro: Inventario general, submenú Conteos diarios (Alimentos/Leches/Vasos y clasificación), Catálogo GitHub, Conteo físico, Sumar Conteos, Merch, Cambiar Excel, Modo oscuro, Cronómetro y Finalizar inventario.
+- Cuatro indicadores compactos con estadísticas originales.
+- Paso 02 de tamaño flexible según resultados, con límite de alto y desplazamiento interno. Cuando se selecciona un artículo, el paso 03 obtiene prioridad; al buscar, se amplía la lista.
+- Unidad de conteo compacta, manteniendo la separación KG/L vs piezas.
+- Historial general de últimos 30 movimientos en tabla desplazable con encabezado fijo; ningún registro anterior se borra por la nueva vista.
 
-## Publicación en GitHub Pages
-
-Sustituye `index.html` por el contenido de esta carpeta. Conserva `Catalogo Micros_WOE.xlsx` en la misma carpeta que `index.html` (incluido en el ZIP). Actualiza la página con Ctrl+Shift+R.
-
-El comportamiento de desplazamiento depende de la versión del navegador y del teclado del dispositivo, especialmente en iOS.
+## Notas
+Los datos continúan guardándose en el navegador del dispositivo. La actualización visual no reinicia los conteos. Si ya tenías un inventario activo, exporta un respaldo antes de reemplazar código.
