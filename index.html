@@ -477,6 +477,51 @@
   .work-grid>.detail-panel .unit-picker{grid-template-columns:minmax(72px,.8fr) minmax(0,1.35fr)}
 }
 
+
+/* V27 · Menú, lectura legible y reporte integrado en móviles */
+.cv-drawer-tools>.cv-wipe-btn{grid-column:1/-1;display:block;width:100%;min-height:44px;margin-top:7px;background:#b32632!important;color:#fff!important;border:1px solid #a71e2c!important;border-radius:10px;font-size:12px;font-weight:850}
+.cv-drawer-tools>.cv-wipe-btn:hover{background:#941f29!important}.cv-drawer-tools>.cv-wipe-btn:disabled{opacity:.7}
+.cv-drawer-tools>#change-file-btn,.cv-drawer-tools>#merch-upload-btn{background:var(--mint2)!important;color:var(--ink)!important;border:1px solid var(--line)!important;font-weight:850}
+.dictation-sidebar{gap:10px}
+.dictation-progress{font-size:clamp(22px,2vw,29px)}
+.dictation-current{font-size:15px;line-height:1.45;padding:17px 16px;min-height:0}
+.dictation-current .dc-caption{font-size:11px;font-weight:850;letter-spacing:.9px;color:#47745f;margin-top:8px}
+.dictation-current .dc-caption:first-child{margin-top:0}
+.dictation-current .dc-sap{font-size:clamp(28px,3.4vw,38px);font-weight:900;letter-spacing:.3px;color:#11563e;line-height:1.15;margin:4px 0 12px}
+.dictation-current .dc-words{font-size:clamp(17px,2.1vw,22px);font-weight:820;line-height:1.28;margin-top:3px;color:#174b39}
+.dictation-current .dc-quantity{display:flex;flex-wrap:wrap;gap:7px;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid #d5e6da}
+.dictation-current .dc-quantity span{font-size:14px;font-weight:800;color:#285c46}
+.dictation-current .dc-quantity strong{font-size:clamp(33px,3.8vw,43px);font-weight:900;color:#0b714c;line-height:1.12}
+.dictation-current .dictation-product-name{display:block;font-size:12px;line-height:1.35;color:#567365;margin-top:11px;overflow-wrap:anywhere}
+.dictation-wait-state{font-size:11px;margin-top:2px;padding:8px 9px}
+.dictation-mobile-preview{height:100%;display:flex;flex-direction:column;background:#fff;color:#25372e;min-height:0}
+.dictation-mobile-preview[hidden]{display:none!important}
+.dictation-mobile-preview-head{padding:10px 12px;border-bottom:1px solid #d9e5dc;display:flex;flex-direction:column;gap:3px;font-size:13px}
+.dictation-mobile-preview-head small{color:#728479;font-size:11px}
+.dictation-mobile-table-wrap{overflow:auto;flex:1;overscroll-behavior:contain}
+.dictation-mobile-table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:11px}
+.dictation-mobile-table th{position:sticky;top:0;background:#e3efe8;text-align:left;padding:9px 8px;z-index:1}
+.dictation-mobile-table td{padding:8px;border-bottom:1px solid #e2ebe6;overflow-wrap:anywhere;vertical-align:top}
+.dictation-mobile-table td:first-child{font-weight:800;white-space:nowrap}
+.dictation-mobile-table th:first-child{width:22%}.dictation-mobile-table th:last-child{width:22%}
+.dictation-mobile-table tr.active{background:#d1f4dc;color:#064b31;box-shadow:inset 4px 0 #008759}
+:root[data-theme="dark"] .dictation-current{background:#244438!important;color:#eaf8ed!important;border-color:#4b6a56!important}
+:root[data-theme="dark"] .dictation-current .dc-caption,:root[data-theme="dark"] .dictation-current .dc-quantity span{color:#b4dbbe}
+:root[data-theme="dark"] .dictation-current .dc-sap,:root[data-theme="dark"] .dictation-current .dc-words,:root[data-theme="dark"] .dictation-current .dc-quantity strong{color:#9affc4}
+:root[data-theme="dark"] .dictation-current .dictation-product-name{color:#d2e6d8}
+:root[data-theme="dark"] .dictation-current .dc-quantity{border-color:#4b6a56}
+@media(max-width:820px){
+ .dictation-cover{padding:7px}
+ .dictation-dialog{min-height:calc(100dvh - 14px);border-radius:12px}
+ .dictation-grid{display:flex;flex-direction:column}
+ .dictation-sidebar{order:0;padding:13px;gap:10px;overflow:visible}
+ .dictation-pdf{order:1;height:clamp(185px,32dvh,290px);min-height:185px;flex-shrink:0}
+ .dictation-current .dc-sap{font-size:34px}
+ .dictation-current .dc-quantity strong{font-size:40px}
+ .dictation-speed{font-size:13px}
+ .dictation-buttons .button{font-size:13px;min-height:42px}
+ .dictation-sidebar .button-wide{margin-top:0}
+}
 </style>
 </head>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('conteoverde_theme_v23')==='dark'?'dark':'light'}catch(_){document.documentElement.dataset.theme='light'}</script>
@@ -559,7 +604,7 @@
     <main class="main-container" id="main-container">
       <section class="intro">
         <div>
-          <p class="eyebrow"><span class="eyebrow-line"></span> INVENTARIOS / CONTROL DE EXISTENCIAS <span class="version-tag">V26 · MENÚ Y CONTEO OPTIMIZADO</span></p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> INVENTARIOS / CONTROL DE EXISTENCIAS <span class="version-tag">V27 · DICTADO LEGIBLE</span></p>
           <h1>Tu inventario, <em>bajo control.</em></h1>
           <p class="intro-description">Cuenta en piezas por defecto o en la unidad indicada en el Excel. El cronómetro inicia con el primer conteo y puede pausarse.</p>
         </div>
@@ -658,11 +703,11 @@
     </div>
     <p class="micro-label cv-drawer-section-title">HERRAMIENTAS</p>
     <div class="cv-drawer-tools" id="cv-drawer-tools">
+      <button class="button button-outline" id="change-file-btn" type="button"><span class="button-icon">↥</span> Actualizar Excel</button>
+      <button class="button button-outline" id="merch-upload-btn" type="button">↥ Actualizar lista Merch</button>
       <button class="button button-outline physical-top-button" type="button" id="physical-open" disabled>▤ Conteo físico</button>
       <button class="button button-outline catalog-top-button" type="button" id="cloud-open">⌕ Catálogo maestro</button>
       <button class="button button-outline" id="merge-shortcut" type="button">Σ Sumar Conteos</button>
-      <button class="button button-outline" id="merch-upload-btn" type="button">↥ Actualizar lista Merch</button>
-      <button class="button button-outline" id="change-file-btn" type="button" disabled><span class="button-icon">↥</span> Cambiar Excel</button>
       <button class="button button-outline theme-toggle" type="button" id="theme-toggle" aria-label="Activar modo oscuro" aria-pressed="false">☾ Oscuro</button>
       <div class="cv-drawer-finish" id="hero-actions" hidden>
         <div class="cv-drawer-timer-row">
@@ -674,11 +719,12 @@
         </div>
         <button id="finalize-btn" type="button" class="button button-primary"><span aria-hidden="true">▣</span> Finalizar inventario <span aria-hidden="true">↗</span></button>
       </div>
+      <button class="button cv-wipe-btn" type="button" id="cv-wipe-all" title="Eliminar inventario, conteos y configuración local">⌫ Borrar Información</button>
     </div>
     <p class="daily-drawer-foot"><span class="small-dot"></span> Los registros se guardan en este dispositivo. Los conteos diarios se exportan solo en PDF.</p>
   </aside>
   <main id="daily-main" class="main-container daily-main" hidden>
-    <div class="intro"><div class="daily-top-title"><div id="daily-mode-icon" class="daily-large-icon">🥐</div><div><p class="eyebrow">CONTEOVERDE / CONTEO DIARIO <span class="version-tag">V26</span></p><h1 id="daily-mode-title">Conteo diario</h1><p class="intro-description" id="daily-mode-label">Control de existencias</p></div></div><button class="button button-outline" type="button" id="daily-home">← Inventario general</button></div>
+    <div class="intro"><div class="daily-top-title"><div id="daily-mode-icon" class="daily-large-icon">🥐</div><div><p class="eyebrow">CONTEOVERDE / CONTEO DIARIO <span class="version-tag">V27</span></p><h1 id="daily-mode-title">Conteo diario</h1><p class="intro-description" id="daily-mode-label">Control de existencias</p></div></div><button class="button button-outline" type="button" id="daily-home">← Inventario general</button></div>
     <div id="daily-notice" class="daily-notice" role="status" hidden></div>
     <section id="daily-create" class="daily-setup" hidden>
       <p class="micro-label">PASO 01 · IDENTIFICAR AL RESPONSABLE</p>
@@ -787,22 +833,28 @@
 
   <div id="dictation-modal" class="dictation-cover" hidden>
     <section class="dictation-dialog" role="dialog" aria-modal="true" aria-labelledby="dictation-heading">
-      <header class="dictation-head"><div><p class="micro-label">REPORTE FINAL · LECTURA DE INVENTARIO</p><h2 id="dictation-heading">Modo Dictado</h2><p>Consulta el PDF mientras escuchas el SAP, las palabras clave y las cantidades. Para Material LSM normal se permiten abreviaturas sin números.</p></div><button class="icon-button" id="dictation-close" type="button" aria-label="Cerrar modo Dictado">✕</button></header>
+      <header class="dictation-head"><div><p class="micro-label">REPORTE FINAL · LECTURA DE INVENTARIO</p><h2 id="dictation-heading">Modo Dictado</h2><p>Consulta el reporte y registra los artículos a tu ritmo.</p></div><button class="icon-button" id="dictation-close" type="button" aria-label="Cerrar modo Dictado">✕</button></header>
       <div class="dictation-grid">
-        <div class="dictation-pdf"><iframe id="dictation-pdf" title="Vista del reporte final en PDF" loading="lazy"></iframe></div>
+        <div class="dictation-pdf">
+          <iframe id="dictation-pdf" title="Vista del reporte final en PDF" loading="lazy"></iframe>
+          <section id="dictation-mobile-preview" class="dictation-mobile-preview" aria-label="Vista integrada del reporte" hidden>
+            <div class="dictation-mobile-preview-head"><strong>Vista integrada del reporte</strong><small>El PDF original está disponible para descargar.</small></div>
+            <div class="dictation-mobile-table-wrap"><table class="dictation-mobile-table"><thead><tr><th>SAP</th><th>Artículo</th><th>Cantidad</th></tr></thead><tbody id="dictation-mobile-body"></tbody></table></div>
+          </section>
+        </div>
         <aside class="dictation-sidebar">
           <p class="micro-label">LECTURA EN VOZ ALTA · ESPAÑOL</p>
           <div id="dictation-progress" class="dictation-progress" aria-live="polite">Producto 0 de 0</div>
           <div class="dictation-track"><span id="dictation-bar"></span></div>
           <div id="dictation-current" class="dictation-current">Selecciona «Iniciar dictado».</div>
-          <div id="dictation-wait-state" class="dictation-wait-state" role="status" aria-live="polite" hidden></div>
           <div class="dictation-buttons"><button class="button button-primary" id="dictation-play" type="button">▶ Iniciar dictado</button><button class="button button-outline" id="dictation-pause" type="button">Ⅱ Pausar</button></div>
           <div class="dictation-buttons"><button class="button button-outline" id="dictation-prev" type="button">← Anterior</button><button class="button button-outline" id="dictation-next" type="button">Siguiente →</button></div>
           <label class="dictation-speed" for="dictation-rate">Velocidad de lectura<select id="dictation-rate"><option value="0.8">Lenta · 0.8×</option><option value="1" selected>Normal · 1×</option><option value="1.2">Rápida · 1.2×</option><option value="1.4">Muy rápida · 1.4×</option></select></label>
           <label class="dictation-speed" for="dictation-gap"><span id="dictation-gap-label">Espera entre artículos</span><select id="dictation-gap" aria-label="Espera entre artículos de 1 a 5 segundos"><option value="1">1 segundo</option><option value="2" selected>2 segundos</option><option value="3">3 segundos</option><option value="4">4 segundos</option><option value="5">5 segundos</option></select></label>
-          <label class="dictation-audio" for="dictation-audio">Audio del dictado <input id="dictation-audio" type="checkbox" checked /></label><p class="dictation-interval-help" id="dictation-interval-help" aria-live="polite">Con audio: espera entre el final de una lectura y el siguiente artículo.</p>
+          <label class="dictation-audio" for="dictation-audio">Audio del dictado <input id="dictation-audio" type="checkbox" checked /></label>
+          <p class="dictation-interval-help" id="dictation-interval-help" aria-live="polite">Con audio: espera entre el final de una lectura y el siguiente artículo.</p>
+          <div id="dictation-wait-state" class="dictation-wait-state" role="status" aria-live="polite" hidden></div>
           <p id="dictation-screen-status" role="status">La pantalla se mantendrá activa durante la reproducción si el navegador lo permite.</p>
-          <p class="dictation-note" id="dictation-note">La lectura utiliza la voz disponible en tu navegador. Recomendamos Chrome o Edge. No se envían datos a un servidor de ConteoVerde.</p>
           <button class="button button-primary button-wide" id="dictation-download" type="button">↓ Descargar este PDF</button>
           <button class="button button-outline button-wide" id="dictation-open-tab" type="button">↗ Abrir PDF en otra pestaña</button>
         </aside>
@@ -2007,7 +2059,14 @@ root.MerchReader={read:readMerch,readPdf,fromRows};
     return items.filter(p=>tokens.every(t=>normalize(`${p.name} ${p.description} ${p.code} ${p.sku} ${(p.skuPosCodes||[]).join(' ')} ${p.skuPos} ${p.skuDia} ${p.family} ${Object.values(p.fields||{}).join(' ')}`).includes(t))).slice(0,limit);
   }
   function getByIndex(index){return items[index]||null;}
-  const api={CATALOG_FILE,repositoryUrl,parseSheets,fromFile,refreshFromGitHub,attemptOnMiss,search,ready,getByIndex,skuPosForSap,get items(){return items},get source(){return source},get syncedAt(){return syncedAt}};
+  async function clearCache(){
+    items=[];bySap.clear();source='';syncedAt='';autoError='';
+    try{const db=await dbOpen();await new Promise((resolve,reject)=>{
+      const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(KEY);
+      tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>{db.close();reject(tx.error);};
+    });}catch(err){console.warn('No se pudo vaciar la copia del catálogo.',err);}
+  }
+  const api={CATALOG_FILE,repositoryUrl,parseSheets,fromFile,refreshFromGitHub,attemptOnMiss,clearCache,search,ready,getByIndex,skuPosForSap,get items(){return items},get source(){return source},get syncedAt(){return syncedAt}};
   root.CVCloud=api;
   let callback=()=>{};
   function status(message,warning=false){const el=$('cloud-status');el.textContent=message;el.classList.toggle('warning',warning);}
@@ -2675,7 +2734,7 @@ root.MerchReader={read:readMerch,readPdf,fromRows};
     $('setup-section').hidden = Boolean(state);
     $('workspace').hidden = !state;
     $('hero-actions').hidden = !state;
-    $('change-file-btn').disabled = !state;
+    $('change-file-btn').disabled = false;
     $('physical-open').disabled = !state;
     if (!state) return;
     $('import-summary-text').textContent = `${state.products.length} SAP/productos · Archivo: ${state.filename} · Hoja: ${state.worksheet || 'Principal'}${state.duplicatesIgnored ? ` · ${state.duplicatesIgnored} filas duplicadas omitidas` : ''}`;
@@ -2735,11 +2794,21 @@ root.MerchReader={read:readMerch,readPdf,fromRows};
   }
   function updateDictationIntervalUI(){
     const withAudio=$('dictation-audio').checked;
-    $('dictation-gap-label').textContent=withAudio?'Espera entre artículos':'Tiempo en pantalla por artículo';
-    $('dictation-gap').setAttribute('aria-label',withAudio?'Pausa entre artículos de 1 a 5 segundos':'Velocidad de avance sin audio: mostrar cada artículo durante 1 a 5 segundos');
+    $('dictation-gap-label').textContent=withAudio?'Espera entre artículos':'Espera adicional entre artículos';
+    $('dictation-gap').setAttribute('aria-label',withAudio?'Pausa entre artículos de 1 a 5 segundos':'Pausa adicional entre artículos sin audio, de 1 a 5 segundos');
     $('dictation-interval-help').textContent=withAudio?
       'Con audio: pausa entre la lectura de un artículo y el siguiente.':
-      'Sin audio: el siguiente artículo aparece automáticamente después del tiempo seleccionado (1 s = más rápido; 5 s = más lento). Puedes escuchar tu música.';
+      'Sin audio: el avance imita una lectura de voz. Ajusta su velocidad y la pausa adicional entre artículos.';
+  }
+  // Sin audio se reserva el tiempo de una lectura REAL: SAP, dígitos, palabras,
+  // cantidad y, si aplica, kilogramos/litros, además de las pausas configuradas.
+  function silentArticleMs(p){
+    if(!p)return 5000+selectedGapMs();
+    const speed=Math.max(.7,Math.min(1.8,Number($('dictation-rate').value)||1));
+    const digits=String(p.code||'').replace(/\D/g,'').length;
+    const terms=String(keywordFor(p)||'').trim().split(/\s+/).filter(Boolean).length;
+    const speech=700+(digits*420)+1800+(terms*380)+(hasUnitsToSpeak(p)?2200:0);
+    return Math.round(speech/speed)+SAP_SILENCE_MS+(hasUnitsToSpeak(p)?UNITS_SILENCE_MS:0)+selectedGapMs();
   }
   function updateDictationWaitStatus(){
     const el=$('dictation-wait-state');
@@ -2747,7 +2816,7 @@ root.MerchReader={read:readMerch,readPdf,fromRows};
     el.hidden=false;
     if(dictation.paused){el.textContent='Dictado pausado · se conservará la espera restante.';return;}
     el.textContent=dictation.waitKind==='unit'?'Pausa de 1.25 s entre piezas y kilogramos/litros.':
-      ($('dictation-audio').checked?`Pausa entre artículos: ${selectedGapMs()/1000} s · próximo artículo en preparación`:`Avance sin audio: cada producto se muestra ${selectedGapMs()/1000} s antes de pasar al siguiente.`);
+      ($('dictation-audio').checked?`Pausa entre artículos: ${selectedGapMs()/1000} s · próximo artículo en preparación`:`Sin audio · lectura simulada ${$('dictation-rate').value}× · aproximadamente ${(silentArticleMs(dictation.rows[dictation.index])/1000).toFixed(1)} s en este producto (incluye ${selectedGapMs()/1000} s de pausa).`);
   }
   // Las pausas de voz y entre artículos son independientes de la velocidad de lectura.
   // Al pausar, detenemos el temporizador y conservamos exactamente el tiempo restante.
@@ -2812,11 +2881,35 @@ root.MerchReader={read:readMerch,readPdf,fromRows};
     const expanded=unit.includes('kg')?'kilogramos':unit==='l'||unit.includes('lit')?'litros':p.unit;
     return `${expanded} ${spokenQty(p.totalsMilli?.source)}.`;
   }
+  function useMobilePreview(){return window.matchMedia('(max-width: 820px)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);}
+  function buildMobilePreview(){
+    const mobile=useMobilePreview();
+    $('dictation-mobile-preview').hidden=!mobile;
+    $('dictation-pdf').hidden=mobile;
+    if(!mobile){$('dictation-pdf').src=dictation.url;return;}
+    $('dictation-pdf').removeAttribute('src');
+    $('dictation-mobile-body').innerHTML=dictation.rows.map((p,i)=>`<tr data-idx="${i}"><td>${safe(p.code||'—')}</td><td>${safe(p.name||p.description||'—')}</td><td>${quantity(p.totalsMilli?.piece||0)} ${safe(window.cvPrimaryUnit(p)||'')}${hasOtherUnit(p)&&(p.totalsMilli?.source||0)>0?` · ${quantity(p.totalsMilli.source)} ${safe(p.unit)}`:''}</td></tr>`).join('');
+    highlightMobilePreview();
+  }
+  function highlightMobilePreview(){
+    const body=$('dictation-mobile-body');if(!body)return;
+    const prev=body.querySelector('tr.active');if(prev)prev.classList.remove('active');
+    const current=body.querySelector(`tr[data-idx="${dictation.index}"]`);
+    if(current){
+      current.classList.add('active');
+      if(!$('dictation-mobile-preview').hidden){
+        const box=$('dictation-mobile-preview').querySelector('.dictation-mobile-table-wrap');
+        if(box){const currentRect=current.getBoundingClientRect(),area=box.getBoundingClientRect();
+          if(currentRect.top<area.top+36||currentRect.bottom>area.bottom){box.scrollTop+=currentRect.top-area.top-36;}}
+      }
+    }
+  }
   function renderDictation() {
     const p=dictation.rows[dictation.index];
     $('dictation-progress').textContent = `Producto ${dictation.rows.length ? dictation.index + 1 : 0} de ${dictation.rows.length}`;
     $('dictation-bar').style.width = `${dictation.rows.length ? ((dictation.index+1)/dictation.rows.length*100) : 0}%`;
-    $('dictation-current').innerHTML = p ? `<strong>SAP ${safe(p.code||'No indicado')}</strong><br>Palabras clave: <strong>${safe(keywordFor(p))}</strong><br>${safe(window.cvPrimaryWords(p))}: <strong>${quantity(p.totalsMilli?.piece||0)}</strong><br><span class="dictation-product-name">${safe(p.name||p.description||'')}</span>${hasOtherUnit(p) && (p.totalsMilli?.source||0)>0 ? `<br>${safe(p.unit)}: <strong>${quantity(p.totalsMilli.source)}</strong>` : ''}` : 'No hay productos para dictar.';
+    $('dictation-current').innerHTML = p ? `<div class="dc-caption">CÓDIGO SAP</div><div class="dc-sap">${safe(p.code||'No indicado')}</div><div class="dc-caption">PALABRAS CLAVE</div><div class="dc-words">${safe(keywordFor(p))}</div><div class="dc-quantity"><span>${safe(window.cvPrimaryWords(p))}</span><strong>${quantity(p.totalsMilli?.piece||0)}</strong></div>${hasOtherUnit(p) && (p.totalsMilli?.source||0)>0 ? `<div class="dc-quantity"><span>${safe(p.unit)}</span><strong>${quantity(p.totalsMilli.source)}</strong></div>` : ''}<div class="dictation-product-name">${safe(p.name||p.description||'')}</div>` : 'No hay productos para dictar.';
+    highlightMobilePreview();
     $('dictation-pause').disabled = !dictation.running;
     $('dictation-pause').textContent = dictation.paused ? '▶ Continuar' : 'Ⅱ Pausar';
     $('dictation-prev').disabled = dictation.index<=0;
@@ -2899,7 +2992,7 @@ root.MerchReader={read:readMerch,readPdf,fromRows};
       }
       else{dictation.running=false;dictation.paused=false;releaseScreen();renderDictation();toast('Dictado terminado.');}
     };
-    if(!$('dictation-audio').checked){scheduleDictationWait(selectedGapMs(),nonce,()=>{if(dictation.index+1<dictation.rows.length)speakAt(dictation.index+1);else afterNumber();},'item');return;}
+    if(!$('dictation-audio').checked){scheduleDictationWait(silentArticleMs(p),nonce,()=>{if(dictation.index+1<dictation.rows.length)speakAt(dictation.index+1);else afterNumber();},'item');return;}
     sayPart('SAP',nonce,()=>{
       // Silencio real entre pronunciar «SAP» y comenzar los dígitos del código.
       scheduleDictationWait(SAP_SILENCE_MS,nonce,()=>{
@@ -2917,6 +3010,7 @@ root.MerchReader={read:readMerch,readPdf,fromRows};
     stopSpeaking();
     $('dictation-modal').hidden=true;
     $('dictation-pdf').removeAttribute('src');
+    $('dictation-mobile-body').replaceChildren();
     if(dictation.url){URL.revokeObjectURL(dictation.url);dictation.url=null;}
     dictation.rows=[];dictation.blob=null;
     if(mergeState.result){$('merge-modal').hidden=false;$('merge-close').focus();}else $('finalize-btn').focus();
@@ -2928,10 +3022,9 @@ root.MerchReader={read:readMerch,readPdf,fromRows};
     dictation.blob=blob;dictation.url=URL.createObjectURL(blob);
     dictation.rows=rows; // Exact same rows/order as generated PDF, including zeros when selected.
     dictation.index=0;
-    $('dictation-pdf').src=dictation.url;
     $('dictation-modal').hidden=false;
+    buildMobilePreview();
     updateDictationIntervalUI();
-    $('dictation-note').textContent = 'El dictado sigue el orden del PDF: SAP, palabras clave, cantidades y KG/L. Si desactivas el audio, el selector de 1 a 5 segundos controla cuánto tiempo permanece visible cada artículo antes del avance automático. Puedes escuchar tu música. En Material LSM normal se admiten abreviaturas, pero no cifras; las otras familias mantienen el filtro de códigos y Pick Pack. Hay 1.15 s después de «SAP», 1.25 s entre piezas y KG/L y de 1 a 5 s entre artículos. Los términos ingleses frecuentes usan pronunciación adaptada al español.';
     renderDictation();
     $('dictation-play').focus();
   }
@@ -3133,9 +3226,14 @@ root.MerchReader={read:readMerch,readPdf,fromRows};
       if(dictation.running && !dictation.paused && !$('dictation-audio').checked && dictation.waitKind==='item'){
         const nonce=dictation.nonce;
         const callback=dictation.waitCallback;
-        if(callback)scheduleDictationWait(selectedGapMs(),nonce,callback,'item');
+        if(callback)scheduleDictationWait(silentArticleMs(dictation.rows[dictation.index]),nonce,callback,'item');
       }
       updateDictationWaitStatus();
+    });
+    $('dictation-rate').addEventListener('change',()=>{
+      // El modo silencioso emplea exactamente el mismo selector de rapidez que el de voz.
+      if(dictation.running && !dictation.paused && !$('dictation-audio').checked)speakAt(dictation.index);
+      else updateDictationWaitStatus();
     });
     $('dictation-prev').addEventListener('click',()=>speakAt(dictation.index-1));
     $('dictation-next').addEventListener('click',()=>speakAt(dictation.index+1));
@@ -3144,6 +3242,18 @@ root.MerchReader={read:readMerch,readPdf,fromRows};
       if(!dictation.blob)return;
       const day=new Date().toISOString().slice(0,10);
       download(dictation.blob,`Inventario_Contado_${day}.pdf`);
+    });
+    $('cv-wipe-all').addEventListener('click',async()=>{
+      const answer=prompt('Esta acción borrará definitivamente los conteos generales y diarios, el Excel cargado, Merch, historial, ajustes y catálogo guardado en este dispositivo.\n\nNo borrará los archivos originales ni el catálogo publicado en GitHub.\n\nPara confirmar, escribe BORRAR:');
+      if(answer===null)return;
+      if(answer.trim().toUpperCase()!=='BORRAR'){toast('Cancelado. No se borró ninguna información.',true);return;}
+      const btn=$('cv-wipe-all');btn.disabled=true;btn.textContent='Borrando información…';
+      try{
+        for(const key of Object.keys(localStorage)){if(key.startsWith('conteoverde_'))localStorage.removeItem(key);}
+        for(const key of Object.keys(sessionStorage)){if(key.startsWith('conteoverde_'))sessionStorage.removeItem(key);}
+        if(window.CVCloud?.clearCache)await window.CVCloud.clearCache();
+        location.reload();
+      }catch(err){console.error(err);btn.disabled=false;btn.textContent='⌫ Borrar Información';alert('No se pudo completar el borrado. Revisa la configuración de almacenamiento del navegador.');}
     });
     $('reset-btn').addEventListener('click',resetCounts);
     $('timer-toggle').addEventListener('click',toggleTimer);
