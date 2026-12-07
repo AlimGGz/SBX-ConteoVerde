@@ -1,8 +1,7 @@
-# ConteoVerde V28 · Ajustes de efectos y animación
+# ConteoVerde V29 — Animaciones prolongadas y piano
 
-## Instalación
-Sube `index.html` y `Catalogo Micros_WOE.xlsx` juntos a la carpeta publicada de GitHub Pages. Sustituye solamente `index.html` si conservas el catálogo actualizado.
+Instalación: publica `index.html` junto a `Catalogo Micros_WOE.xlsx` en GitHub Pages. Si ya tienes el catálogo, reemplaza solo `index.html`.
 
-Esta versión mantiene los flujos de inventario general, conteos diarios, PDF, Excel, dictado, búsqueda en GitHub y navegación de V27. Incorpora mejoras visuales y de sonido que **no alteran los conteos ni guardan movimientos**. El audio depende del permiso del navegador y del volumen del dispositivo.
+Esta versión conserva los conteos generales y diarios, la búsqueda, las importaciones y exportaciones de V28. Ajusta el tiempo de los efectos visuales y el sonido mediante síntesis local del navegador; la reproducción depende de los permisos de audio y del volumen del teléfono.
 
-El efecto de teclado retro utiliza **una composición original de estilo 8 bits**, no audio ni melodía de terceros.
+Para restablecer la caché usa Ctrl + Shift + R en escritorio o borra datos de caché del sitio en móvil cuando sea necesario.
