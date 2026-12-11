@@ -1,7 +1,7 @@
-# ConteoVerde V29 — Animaciones prolongadas y piano
+# ConteoVerde V30
 
-Instalación: publica `index.html` junto a `Catalogo Micros_WOE.xlsx` en GitHub Pages. Si ya tienes el catálogo, reemplaza solo `index.html`.
+- PDF Conteo Diario: orden de caducidad próxima a lejana; ceros al final. La fecha de los alimentos se muestra por lote.
+- Conteo físico: nueva columna Unidad antes de Familia; prioriza el ancho del espacio de anotación; PDF y Excel.
+- Paso 3: referencia sutil a Inv. Final del Excel de stock y fecha de corte, separada del conteo actual. En archivos con varios registros del mismo SAP se usa el último corte.
 
-Esta versión conserva los conteos generales y diarios, la búsqueda, las importaciones y exportaciones de V28. Ajusta el tiempo de los efectos visuales y el sonido mediante síntesis local del navegador; la reproducción depende de los permisos de audio y del volumen del teléfono.
-
-Para restablecer la caché usa Ctrl + Shift + R en escritorio o borra datos de caché del sitio en móvil cuando sea necesario.
+Publica index.html y Catalogo Micros_WOE.xlsx juntos en GitHub Pages.
