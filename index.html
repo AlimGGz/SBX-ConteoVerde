@@ -572,6 +572,23 @@
 /* Vista previa de conteo físico: unidad independiente y categoría discreta. */
 .physical-table{min-width:740px}.physical-table th:nth-child(1),.physical-table td:nth-child(1){width:8%}.physical-table th:nth-child(2),.physical-table td:nth-child(2){width:24%}.physical-table th:nth-child(3),.physical-table td:nth-child(3){width:53%;min-width:260px}.physical-table th:nth-child(4),.physical-table td:nth-child(4){width:6%;min-width:50px;font-size:10px}.physical-table th:nth-child(5),.physical-table td:nth-child(5){width:9%;font-size:9px}
 </style>
+<style>
+#cv-directory-modal[hidden]{display:none!important}
+#cv-directory-modal{position:fixed;inset:0;background:rgba(5,24,16,.7);z-index:8000;padding:16px;display:flex;justify-content:center;align-items:center}
+.cv-directory-dialog{width:min(95vw,740px);max-height:90dvh;overflow:auto;border-radius:18px;background:var(--card,#fff);color:var(--ink,#173a2c);padding:25px;box-shadow:0 22px 75px #0005}
+.cv-directory-header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.cv-directory-header h2{margin:0;font-size:24px}
+.cv-directory-header button{border:1px solid var(--line,#ddd);background:var(--mint2,#edf7ef);color:var(--ink,#183c2c);border-radius:8px;padding:6px 10px}
+.cv-directory-search{display:flex;align-items:center;gap:9px;margin-top:16px;padding:12px;border:1px solid var(--line,#cbded0);border-radius:10px;background:var(--card,#fff)}
+.cv-directory-search input{min-width:0;flex:1;border:0;outline:0;font-size:17px;background:transparent;color:inherit}
+.cv-directory-status{font-size:12px;color:var(--muted,#718275);line-height:1.5;margin:13px 0}
+.cv-directory-results{max-height:55dvh;overflow:auto;border:1px solid var(--line,#dce6dd);border-radius:10px}
+.cv-directory-results table{border-collapse:collapse;width:100%;font-size:13px}
+.cv-directory-results th,.cv-directory-results td{padding:11px 9px;border-bottom:1px solid var(--line,#e0e9e2);text-align:left}
+.cv-directory-results th{background:var(--mint2,#edf7ef);color:var(--ink,#16492f);position:sticky;top:0}
+.cv-directory-results .cv-warehouse{font-size:17px;font-weight:800;color:var(--accent,#087c58)}
+.cv-directory-results tr:nth-child(2n){background:var(--mint,#f6faf7)}
+</style>
 </head>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('conteoverde_theme_v23')==='dark'?'dark':'light'}catch(_){document.documentElement.dataset.theme='light'}</script>
 
@@ -653,7 +670,7 @@
     <main class="main-container" id="main-container">
       <section class="intro">
         <div>
-          <p class="eyebrow"><span class="eyebrow-line"></span> INVENTARIOS / CONTROL DE EXISTENCIAS <span class="version-tag">V30 · REPORTES Y REFERENCIAS</span></p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> INVENTARIOS / CONTROL DE EXISTENCIAS <span class="version-tag">V31 · DIRECTORIO Y STOCK PREVIO</span></p>
           <h1>Tu inventario, <em>bajo control.</em></h1>
           <p class="intro-description">Cuenta en piezas por defecto o en la unidad indicada en el Excel. El cronómetro inicia con el primer conteo y puede pausarse.</p>
         </div>
@@ -756,6 +773,7 @@
       <button class="button button-outline" id="merch-upload-btn" type="button">↥ Actualizar lista Merch</button>
       <button class="button button-outline physical-top-button" type="button" id="physical-open" disabled>▤ Conteo físico</button>
       <button class="button button-outline catalog-top-button" type="button" id="cloud-open">⌕ Catálogo maestro</button>
+      <button class="button button-outline" type="button" id="cv-directory-open">⌕ Buscar almacén</button>
       <button class="button button-outline" id="merge-shortcut" type="button">Σ Sumar Conteos</button>
       <button class="button button-outline theme-toggle" type="button" id="theme-toggle" aria-label="Activar modo oscuro" aria-pressed="false">☾ Oscuro</button>
       <div class="cv-drawer-finish" id="hero-actions" hidden>
@@ -773,7 +791,7 @@
     <p class="daily-drawer-foot"><span class="small-dot"></span> Los registros se guardan en este dispositivo. Los conteos diarios se exportan solo en PDF.</p>
   </aside>
   <main id="daily-main" class="main-container daily-main" hidden>
-    <div class="intro"><div class="daily-top-title"><div id="daily-mode-icon" class="daily-large-icon">🥐</div><div><p class="eyebrow">CONTEOVERDE / CONTEO DIARIO <span class="version-tag">V30</span></p><h1 id="daily-mode-title">Conteo diario</h1><p class="intro-description" id="daily-mode-label">Control de existencias</p></div></div><button class="button button-outline" type="button" id="daily-home">← Inventario general</button></div>
+    <div class="intro"><div class="daily-top-title"><div id="daily-mode-icon" class="daily-large-icon">🥐</div><div><p class="eyebrow">CONTEOVERDE / CONTEO DIARIO <span class="version-tag">V31</span></p><h1 id="daily-mode-title">Conteo diario</h1><p class="intro-description" id="daily-mode-label">Control de existencias</p></div></div><button class="button button-outline" type="button" id="daily-home">← Inventario general</button></div>
     <div id="daily-notice" class="daily-notice" role="status" hidden></div>
     <section id="daily-create" class="daily-setup" hidden>
       <p class="micro-label">PASO 01 · IDENTIFICAR AL RESPONSABLE</p>
@@ -1163,14 +1181,30 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         const familyCol = find('familia');
         // Inventario anterior: se consulta la columna Inv. Final con su fecha de corte.
         const previousCol = find('inv. final','inventario final','inv final','stock final');
+        const openingCol = find('inv. inicial','inventario inicial','inv inicial','stock inicial');
         const reportDateCol = find('fecha','fecha reporte','fecha de inventario','fecha inventario');
         const prevBySap = new Map();
         const dateKey = value => {
+          if(value instanceof Date && Number.isFinite(value.getTime()))return value.toISOString().slice(0,10);
           const x=String(value??'').trim();
+          if(/^\d{5}(?:\.\d+)?$/.test(x)){
+            const serial=Number(x);
+            if(serial>25000&&serial<90000)return new Date(Date.UTC(1899,11,30)+serial*86400000).toISOString().slice(0,10);
+          }
           let m=/^(\d{2})[-/](\d{2})[-/](\d{4})$/.exec(x);
           if(m)return `${m[3]}-${m[2]}-${m[1]}`;
           m=/^(\d{4})[-/](\d{2})[-/](\d{2})$/.exec(x);
-          return m?`${m[1]}-${m[2]}-${m[3]}`:'';
+          if(m)return `${m[1]}-${m[2]}-${m[3]}`;
+          return '';
+        };
+        const numeric = value => {
+          if(value===null||value===undefined||String(value).trim()==='')return null;
+          const raw=String(value).trim().replace(/\s/g,'');
+          // Los lectores BIFF devuelven números nativos; otros pueden traer separador decimal.
+          let normalized=raw;
+          if(raw.includes(',')&&raw.includes('.'))normalized=raw.lastIndexOf(',')>raw.lastIndexOf('.')?raw.replace(/\./g,'').replace(',','.'):raw.replace(/,/g,'');
+          else if(raw.includes(',')) normalized=raw.replace(',','.');
+          const n=Number(normalized);return Number.isFinite(n)?n:null;
         };
         if (descCol < 0 && !(codeCol >= 0 && productCol >= 0)) continue;
         const products = [], seen = new Set();
@@ -1194,19 +1228,27 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           const dedupeKey = code ? `sap:${code}` : `descripcion:${norm(description)}`;
           // En una hoja con varias fechas para el mismo SAP usar la última fecha.
           // Jamás acumular cantidades de cortes históricos diferentes.
-          if(code && previousCol>=0){
-            const raw=String(r[previousCol]??'').trim().replace(',','.');
-            const amount=raw===''?null:Number(raw);
+          if(code && (previousCol>=0||openingCol>=0)){
+            const final=previousCol>=0?numeric(r[previousCol]):null;
+            const opening=openingCol>=0?numeric(r[openingCol]):null;
+            // Algunos Reportes de Inventario dejan Inv. Final en cero aun cuando
+            // Inv. Inicial contiene el último stock registrado. No mostrar un cero
+            // vacío como referencia si existe un valor de apertura.
+            const useOpening=(final===null||final===0) && opening!==null && opening!==0;
+            const amount=useOpening?opening:(final!==null?final:opening);
+            const source=useOpening||final===null?'Inv. Inicial':'Inv. Final';
             const when=reportDateCol>=0?dateKey(r[reportDateCol]):'';
             if(amount!==null && Number.isFinite(amount)){
               const prior=prevBySap.get(code);
+              const record={amount,unit:unit||'PZA',date:when,source};
               if(!prior || when>prior.date){
-                const record={amount,unit:unit||'PZA',date:when};
                 prevBySap.set(code,record);
                 const already=products.find(pp=>pp.code===code);
                 if(already)already.previousStock={...record};
               }else if(when===prior.date){
+                // Cuando hay más de una fila del mismo SAP en el corte, totalizar.
                 prior.amount+=amount;
+                if(prior.source!==source)prior.source='Inv. Inicial / Final';
                 const already=products.find(pp=>pp.code===code);
                 if(already)already.previousStock={...prior};
               }
@@ -1265,9 +1307,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       Array.from(row.children).filter(c=>/^(td|th)$/i.test(c.tagName)).map(c=>c.textContent.trim())) }));
   }
 
-  async function readSheets(file) {
-    const extension = /\.(xlsx|xls)$/i.exec(file.name)?.[1]?.toLowerCase();
-    if (!extension) throw new Error('Selecciona un archivo Excel con extensión .xls o .xlsx.');
+  async function readSheets(file, onlySheetName=null) {
+    const extension = /\.(xlsx|xls|xlsm)$/i.exec(file.name)?.[1]?.toLowerCase();
+    if (!extension) throw new Error('Selecciona un archivo Excel con extensión .xls, .xlsx o .xlsm.');
     if (file.size > 20 * 1024 * 1024) throw new Error('El archivo excede el límite de 20 MB.');
     const bytes = await file.arrayBuffer();
     const signature = new Uint8Array(bytes, 0, Math.min(bytes.byteLength, 8));
@@ -1319,7 +1361,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       zip.file(/^xl\/worksheets\/[^/]+\.xml$/).forEach(f => sheets.push({ name: f.name, path: f.name }));
     }
     const parsed = [];
-    for (const sheet of sheets) parsed.push({ name: sheet.name, rows: await readSheet(zip, sheet.path, strings) });
+    for (const sheet of sheets) {
+      if(onlySheetName && String(sheet.name).trim().toLowerCase()!==String(onlySheetName).trim().toLowerCase())continue;
+      parsed.push({ name: sheet.name, rows: await readSheet(zip, sheet.path, strings) });
+    }
     return parsed;
   }
 
@@ -2776,7 +2821,7 @@ root.MerchReader={read:readMerch,readPdf,fromRows};
         ${p.origin==='cloud'&&p.cloudFields?`<details style="margin-top:10px;border:1px solid #e1d6f1;border-radius:9px;padding:9px;font-size:11px"><summary style="cursor:pointer;color:#684599;font-weight:750">Ver todos los campos del Excel maestro</summary><div style="margin-top:8px;display:grid;gap:5px;max-height:210px;overflow:auto">${Object.entries(p.cloudFields).map(([k,v])=>`<div><b>${safe(k)}:</b> ${safe(v)}</div>`).join('')}</div></details>`:''}
       </div>
       <div class="total-card"><span>TOTAL CONTADO POR UNIDAD</span>${totals}${primary==='REB'?'<p class="unit-explanation">1 panqué entero = 7 rebanadas.</p>':''}</div>
-      ${p.previousStock && Number.isFinite(Number(p.previousStock.amount)) ? `<div class="cv-previous-stock" role="note"><span>Referencia del último Reporte de Inventario · Inv. Final</span><strong>${safe(new Intl.NumberFormat('es-MX',{maximumFractionDigits:3}).format(Number(p.previousStock.amount)))} ${safe(p.previousStock.unit||p.unit||'PZA')}</strong><small>${p.previousStock.date?`Fecha del reporte: ${safe(p.previousStock.date.split('-').reverse().join('/'))}`:'Fecha del reporte no disponible'} · Dato histórico; no se suma al conteo actual.</small></div>`:''}
+      ${p.previousStock && Number.isFinite(Number(p.previousStock.amount)) ? `<div class="cv-previous-stock" role="note"><span>Referencia del stock previo · ${safe(p.previousStock.source||'Inv. Final')}</span><strong>${safe(new Intl.NumberFormat('es-MX',{maximumFractionDigits:3}).format(Number(p.previousStock.amount)))} ${safe(p.previousStock.unit||p.unit||'PZA')}</strong><small>${p.previousStock.date?`Fecha del reporte: ${safe(p.previousStock.date.split('-').reverse().join('/'))}`:'Fecha del reporte no disponible'} · Dato histórico; no se suma al conteo actual.</small></div>`:''}
       ${closed ? `<div class="closed-note">Este inventario está finalizado. Puedes descargar el reporte o reabrirlo para corregir algún conteo.</div><button class="button button-outline reopen-button" id="reopen-btn" type="button">Reabrir inventario</button>` : `
       <div class="add-section">${unitSelect}<div class="field-heading">CANTIDAD EN ${safe(unitText(p, unitKey).toUpperCase())}</div><div class="amount-row"><input class="amount-input" type="text" inputmode="decimal" autocomplete="off" id="amount-input" placeholder="${unitKey === 'piece' ? 'Ej. 2' : 'Ej. 1.5'}" aria-label="Cantidad que deseas sumar o restar en ${safe(unitText(p,unitKey))}"/><div class="amount-actions"><button class="button button-primary" type="button" id="add-button">+ Sumar</button><button class="button button-danger" type="button" id="subtract-button" ${totalFor(p,unitKey) === 0 ? 'disabled title="No hay unidades para restar"' : ''}>− Restar</button></div></div>
       <div class="quick-buttons">${(unitKey === 'piece' ? ['1','5','10'] : ['0.5','1','5']).map(value => `<button type="button" data-quick="${value}">+ ${value} ${safe(unitText(p,unitKey))}</button>`).join('')}${unitKey === 'piece' && packQty ? `<button class="pack-button" type="button" data-quick="${packQty}" title="Sumar las piezas por empaque según la descripción del Excel">+ 1 ${safe(packInfo.buttonUnit || 'CJ')} (${fmt(packQty)} ${safe(primary)})</button>` : ''}</div>${unitKey === 'piece' && packQty ? `<p class="pack-explanation">Presentación del Excel: <strong>${safe(packInfo.label)}</strong>. ${safe(packInfo.explanation)}. Cada clic suma <strong>${fmt(packQty)} ${safe(primaryWords.toLowerCase())}</strong>, sin convertir a KG o L.</p>` : ''}${unitKey === 'piece' && !packQty && packInfo.caution ? `<p class="pack-explanation pack-caution">⚠ ${safe(packInfo.caution)} Puedes registrar la cantidad manualmente.</p>` : ''}</div>`}
@@ -4047,5 +4092,59 @@ root.ConteoVerdeClassifier={classify,categories};
 })();
 </script>
 
+<div id="cv-directory-modal" hidden role="presentation">
+  <section class="cv-directory-dialog" role="dialog" aria-modal="true" aria-labelledby="cv-directory-title">
+    <div class="cv-directory-header"><div><p class="micro-label">DIRECTORIO DE OPERACIONES</p><h2 id="cv-directory-title">Buscar número de almacén</h2></div><button id="cv-directory-close" type="button" aria-label="Cerrar">✕</button></div>
+    <p class="cv-directory-status">Busca por <strong>CC</strong> (columna A) o <strong>CC Nombre</strong> (columna B). El número de <strong>Almacén WOE</strong> viene de la columna AP del archivo OPS Directorio.xlsm publicado en GitHub.</p>
+    <label class="cv-directory-search"><span aria-hidden="true">⌕</span><input id="cv-directory-query" type="search" placeholder="Escribe CC o nombre de tienda" autocomplete="off"/></label>
+    <p id="cv-directory-status" class="cv-directory-status" role="status">Cargando directorio desde GitHub…</p>
+    <div class="cv-directory-results"><table><thead><tr><th>CC</th><th>CC Nombre</th><th>Almacén WOE (AP)</th></tr></thead><tbody id="cv-directory-rows"></tbody></table></div>
+    <p class="cv-directory-status">Los datos son de consulta; no se agregan al inventario. Requiere que GitHub Pages pueda acceder al Excel desde la misma carpeta que index.html.</p>
+  </section>
+</div>
+<script>
+(function(){'use strict';
+ const open=document.getElementById('cv-directory-open'),modal=document.getElementById('cv-directory-modal');
+ const query=document.getElementById('cv-directory-query'),status=document.getElementById('cv-directory-status'),rows=document.getElementById('cv-directory-rows');
+ const fileName='OPS Directorio.xlsm';
+ const normalize=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+ let directory=null,loading=null;
+ function render(){
+   const q=normalize(query.value),res=directory?(q?directory.filter(r=>normalize(r.cc).includes(q)||normalize(r.name).includes(q)):directory):[];
+   rows.replaceChildren();
+   for(const item of res.slice(0,150)){
+     const tr=document.createElement('tr');
+     for(const [i,v] of [item.cc,item.name,item.warehouse].entries()){const td=document.createElement('td');td.textContent=v||'—';if(i===2)td.className='cv-warehouse';tr.append(td)}
+     rows.append(tr);
+   }
+   if(directory)status.textContent=`${res.length.toLocaleString('es-MX')} coincidencias · ${directory.length.toLocaleString('es-MX')} registros disponibles${res.length>150?' · Mostrando los primeros 150':''}`;
+ }
+ async function load(){
+   if(directory)return;
+   if(loading)return loading;
+   loading=(async()=>{
+     status.textContent='Consultando OPS Directorio.xlsm en GitHub…';
+     const resp=await fetch(encodeURIComponent(fileName)+'?cv_dir='+Date.now(),{cache:'no-store'});
+     if(!resp.ok)throw new Error('No se encontró OPS Directorio.xlsm (HTTP '+resp.status+'). Revisa el nombre del archivo y la carpeta publicada.');
+     const blob=await resp.blob(),file=new File([blob],fileName,{type:'application/vnd.ms-excel.sheet.macroEnabled.12'});
+     const sheets=await window.InventoryExcel.readSheets(file,'Directorio');
+     const sheet=sheets.find(x=>normalize(x.name)==='directorio');
+     if(!sheet)throw new Error('No se encontró la hoja Directorio.');
+     const headerIndex=sheet.rows.findIndex(r=>normalize(r?.[0])==='cc'&&normalize(r?.[1])==='cc nombre');
+     if(headerIndex<0)throw new Error('Faltan columnas CC y CC Nombre en la hoja Directorio.');
+     directory=sheet.rows.slice(headerIndex+1).map(r=>({cc:String(r?.[0]??'').trim(),name:String(r?.[1]??'').trim(),warehouse:String(r?.[41]??'').trim()})).filter(r=>r.cc&&r.name&&r.warehouse);
+     if(!directory.length)throw new Error('No se encontraron almacenes en la columna AP.');
+     render();
+   })();
+   try{await loading}catch(err){status.textContent='No se pudo cargar el directorio: '+(err?.message||String(err));console.error(err)}finally{loading=null}
+ }
+ function close(){modal.hidden=true;}
+ open.addEventListener('click',()=>{modal.hidden=false;query.value='';rows.replaceChildren();if(directory)render();else load();query.focus();});
+ document.getElementById('cv-directory-close').addEventListener('click',close);
+ modal.addEventListener('click',e=>{if(e.target===modal)close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close();});
+ query.addEventListener('input',render);
+})();
+</script>
 </body>
 </html>
