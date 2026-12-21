@@ -1,28 +1,28 @@
-# ConteoVerde V31 — Directorio de almacenes y referencia de stock previo
+# ConteoVerde V32 — Pre-ensambles
 
-## Publicación en GitHub Pages
+La opción **Pre-ensambles** aparece en el menú lateral.
 
-Coloca **en la misma carpeta publicada** los archivos:
+## Recetas utilizadas (g por unidad preparada)
 
-- `index.html` (aplicación completa).
-- `Catalogo Micros_WOE.xlsx` (catálogo de artículos, hoja SAP).
-- `OPS Directorio.xlsm` (directorio de operaciones, hoja Directorio).
+| Pre-ensamble | Queso | Jamón/pechuga ahumada | Chorizo | Lomo |
+|---|---:|---:|---:|---:|
+| Croissant de jamón y queso | 20 | 55 | — | — |
+| Baguette española | 25 | — | 40 | — |
+| Baguette clásica | 25 | 75 | — | — |
+| Baguette suprema | 25 | 55 | 17 | 25 |
 
-En el menú **Herramientas → Buscar almacén** puedes buscar por **CC (columna A)** o **CC Nombre (columna B)**. Se muestra **Almacén WOE (columna AP)**. El archivo se descarga directamente de GitHub Pages al abrir el buscador; requiere conexión. No se ejecutan las macros del XLSM. Se leen solo los datos de la hoja Directorio.
+## Funcionamiento
 
-## Dato de referencia del stock anterior
+1. Primero importa el Excel general de stock.
+2. En Menú → Pre-ensambles, ingresa la cantidad de cada tipo de pre-ensamble.
+3. Revisa los kilogramos calculados y los SAP propuestos (queso 149469, jamón 149463, chorizo 149438, lomo 149623); puedes corregirlos.
+4. Confirma la operación para sumar los insumos en KG al inventario general. Si un SAP no está en el stock inicial, se incorporará del catálogo GitHub solo después de confirmarlo.
+5. Puedes deshacer la última operación mientras no se registren movimientos adicionales.
 
-Para actualizar la referencia **vuelve a cargar el Excel de stock** mediante *Actualizar Excel*. La referencia se obtiene de las columnas `Inv. Final` o, cuando esta está vacía o en cero y hay existencias en `Inv. Inicial`, de `Inv. Inicial`, con la fecha de `Fecha`. Se indica la columna que originó el dato y se mantiene separada del conteo nuevo. En el archivo `ReporteInventario_NP2893(2).xls` el campo `Inv. Final` es cero en todas las filas; se toma `Inv. Inicial` cuando tiene existencias. **Importante:** sustituir el Excel de stock puede reiniciar el conteo activo: exporta el inventario antes de hacerlo.
+En productos con unidad del Excel distinta de KG, la aplicación bloquea la incorporación para evitar conversiones erróneas.
 
-## Precaución de confidencialidad
+**Importante:** 1 g corresponde a 0.001 KG. Los productos terminados no se añaden como existencia; se suman solamente los insumos de las recetas.
 
-Si GitHub Pages publica desde un repositorio público, los archivos XLSM y XLSX serán accesibles públicamente. Revisa los permisos corporativos antes de publicar un directorio de operaciones que puede contener datos internos. Si no está autorizado, no subas el archivo a un sitio público.
+## Publicar en GitHub Pages
 
-## Verificación rápida
-
-1. Actualiza GitHub Pages, recarga con Ctrl+Shift+R y verifica V31.
-2. Menú → Buscar almacén → `38101`: debe mostrar **Angel — B001**.
-3. Busca `Aguilas`: debe mostrar **38103 — B002**.
-4. Carga `ReporteInventario_NP2893(2).xls`, busca SAP `149213`: la referencia anterior debe mostrar **20.771 KG — Inv. Inicial — 06/12/2026**.
-
-El buscador no modifica inventarios ni almacena el directorio en el conteo; solo muestra resultados.
+Sube `index.html`, `Catalogo Micros_WOE.xlsx` y, si usas el buscador de almacenes, `OPS Directorio.xlsm` en la misma carpeta. Actualiza tu página con Ctrl + Shift + R. Antes de publicar un directorio corporativo en un repositorio público, verifica los permisos internos.

@@ -589,6 +589,19 @@
 .cv-directory-results .cv-warehouse{font-size:17px;font-weight:800;color:var(--accent,#087c58)}
 .cv-directory-results tr:nth-child(2n){background:var(--mint,#f6faf7)}
 </style>
+<style>
+/* Pre-ensambles: pantalla operativa separada, con cálculo previo y confirmación. */
+#cv-pre-modal[hidden]{display:none!important}
+#cv-pre-modal{position:fixed;inset:0;z-index:8200;display:flex;justify-content:center;align-items:center;padding:12px;background:rgba(4,23,17,.72)}
+.cv-pre-dialog{width:min(960px,98vw);max-height:95dvh;overflow:auto;background:var(--card,#fff);color:var(--ink,#18382d);padding:22px;border-radius:17px;box-shadow:0 25px 90px #0005}
+.cv-pre-top{display:flex;align-items:start;justify-content:space-between;gap:12px}.cv-pre-top h2{margin:0 0 5px;font-size:23px}.cv-pre-top p{margin:0;color:var(--muted,#687c70);font-size:12px;line-height:1.5}.cv-pre-x{border:1px solid var(--line,#dde9e0);background:var(--mint2,#f0f8f2);color:var(--ink,#18382d);border-radius:8px;padding:7px 13px;cursor:pointer}
+.cv-pre-guide{font-size:12px;line-height:1.55;padding:12px 14px;border-radius:10px;background:var(--mint2,#eaf6ee);margin:14px 0}
+.cv-pre-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.cv-pre-item{border:1px solid var(--line,#d6e6db);border-radius:11px;padding:14px;background:var(--card,#fff)}
+.cv-pre-item h3{font-size:14px;line-height:1.35;margin:0 0 7px}.cv-pre-item .cv-pre-per{font-size:11px;line-height:1.45;color:var(--muted,#6e8172);min-height:33px;margin:0 0 9px}.cv-pre-item label{display:block;font-size:11px;font-weight:800}.cv-pre-item input{margin-top:5px;width:100%;padding:10px 12px;font-size:19px;font-weight:800;color:var(--ink,#173c2d);background:var(--card,#fff);border:1px solid var(--line,#c3d9ca);border-radius:8px}
+.cv-pre-sectiontitle{margin:17px 0 7px;font-weight:850;font-size:14px}.cv-pre-tablewrap{width:100%;overflow:auto;border:1px solid var(--line,#dbe6df);border-radius:9px}.cv-pre-table{border-collapse:collapse;width:100%;min-width:570px;font-size:12px}.cv-pre-table th,.cv-pre-table td{padding:9px;border-bottom:1px solid var(--line,#dde5df);text-align:left}.cv-pre-table th{background:var(--mint2,#eaf5ed);font-weight:800}.cv-pre-table td:nth-child(2),.cv-pre-table td:nth-child(3){font-variant-numeric:tabular-nums;font-weight:750}.cv-pre-table .cv-pre-zero{opacity:.55}.cv-pre-mapping{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cv-pre-map{background:var(--mint2,#edf6ef);border-radius:9px;padding:9px;display:flex;flex-direction:column;gap:5px}.cv-pre-map label{font-weight:800;font-size:11px}.cv-pre-map input{padding:10px;border-radius:7px;border:1px solid var(--line,#c9dbcf);font-size:14px;background:var(--card,#fff);color:var(--ink,#173c2d);width:100%}.cv-pre-map small{font-size:10px;line-height:1.5;color:var(--muted,#6b826f)}.cv-pre-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:15px}.cv-pre-actions button{border-radius:9px;padding:12px 14px;font-size:12px;font-weight:800;cursor:pointer}.cv-pre-apply{background:#087c58;color:#fff;border:0}.cv-pre-apply:disabled{opacity:.45;cursor:not-allowed}.cv-pre-undo{border:1px solid #b7d1be;background:var(--card,#fff);color:var(--ink,#194b36)}.cv-pre-message{font-size:11px;line-height:1.5;min-height:17px;color:var(--muted,#657d70);margin-top:10px}.cv-pre-message.error{color:#b44737}.cv-pre-footer{font-size:11px;color:var(--muted,#657d70);margin:13px 0 0;line-height:1.5}
+@media(max-width:650px){.cv-pre-dialog{padding:15px;max-height:96dvh}.cv-pre-items,.cv-pre-mapping{grid-template-columns:1fr}.cv-pre-item .cv-pre-per{min-height:0}.cv-pre-dialog h2{font-size:21px}.cv-pre-actions button{flex:1}}
+</style>
 </head>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('conteoverde_theme_v23')==='dark'?'dark':'light'}catch(_){document.documentElement.dataset.theme='light'}</script>
 
@@ -670,7 +683,7 @@
     <main class="main-container" id="main-container">
       <section class="intro">
         <div>
-          <p class="eyebrow"><span class="eyebrow-line"></span> INVENTARIOS / CONTROL DE EXISTENCIAS <span class="version-tag">V31 · DIRECTORIO Y STOCK PREVIO</span></p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> INVENTARIOS / CONTROL DE EXISTENCIAS <span class="version-tag">V32 · PRE-ENSAMBLES</span></p>
           <h1>Tu inventario, <em>bajo control.</em></h1>
           <p class="intro-description">Cuenta en piezas por defecto o en la unidad indicada en el Excel. El cronómetro inicia con el primer conteo y puede pausarse.</p>
         </div>
@@ -774,6 +787,7 @@
       <button class="button button-outline physical-top-button" type="button" id="physical-open" disabled>▤ Conteo físico</button>
       <button class="button button-outline catalog-top-button" type="button" id="cloud-open">⌕ Catálogo maestro</button>
       <button class="button button-outline" type="button" id="cv-directory-open">⌕ Buscar almacén</button>
+      <button class="button button-outline" type="button" id="cv-pre-open">🥪 Pre-ensambles</button>
       <button class="button button-outline" id="merge-shortcut" type="button">Σ Sumar Conteos</button>
       <button class="button button-outline theme-toggle" type="button" id="theme-toggle" aria-label="Activar modo oscuro" aria-pressed="false">☾ Oscuro</button>
       <div class="cv-drawer-finish" id="hero-actions" hidden>
@@ -791,7 +805,7 @@
     <p class="daily-drawer-foot"><span class="small-dot"></span> Los registros se guardan en este dispositivo. Los conteos diarios se exportan solo en PDF.</p>
   </aside>
   <main id="daily-main" class="main-container daily-main" hidden>
-    <div class="intro"><div class="daily-top-title"><div id="daily-mode-icon" class="daily-large-icon">🥐</div><div><p class="eyebrow">CONTEOVERDE / CONTEO DIARIO <span class="version-tag">V31</span></p><h1 id="daily-mode-title">Conteo diario</h1><p class="intro-description" id="daily-mode-label">Control de existencias</p></div></div><button class="button button-outline" type="button" id="daily-home">← Inventario general</button></div>
+    <div class="intro"><div class="daily-top-title"><div id="daily-mode-icon" class="daily-large-icon">🥐</div><div><p class="eyebrow">CONTEOVERDE / CONTEO DIARIO <span class="version-tag">V32</span></p><h1 id="daily-mode-title">Conteo diario</h1><p class="intro-description" id="daily-mode-label">Control de existencias</p></div></div><button class="button button-outline" type="button" id="daily-home">← Inventario general</button></div>
     <div id="daily-notice" class="daily-notice" role="status" hidden></div>
     <section id="daily-create" class="daily-setup" hidden>
       <p class="micro-label">PASO 01 · IDENTIFICAR AL RESPONSABLE</p>
@@ -953,6 +967,20 @@
       </section>
     </section>
   </div>
+  <div id="cv-pre-modal" hidden>
+  <section class="cv-pre-dialog" role="dialog" aria-modal="true" aria-labelledby="cv-pre-heading">
+    <div class="cv-pre-top"><div><h2 id="cv-pre-heading">🥪 Pre-ensambles</h2><p>Registra cuántos ensambles se elaboraron y suma los insumos utilizados al inventario general en kilogramos.</p></div><button type="button" class="cv-pre-x" id="cv-pre-close" aria-label="Cerrar pre-ensambles">✕</button></div>
+    <div class="cv-pre-guide"><strong>Cómo funciona:</strong> escribe el número de ensambles de cada tipo. Comprueba los kilogramos calculados y el SAP destino de cada ingrediente. Presiona <strong>Sumar al inventario</strong> para guardar los movimientos. Los conteos diarios no se modifican.</div>
+    <div class="cv-pre-items" id="cv-pre-items"></div>
+    <h3 class="cv-pre-sectiontitle">Equivalencia de ingredientes</h3>
+    <div class="cv-pre-tablewrap"><table class="cv-pre-table"><thead><tr><th>Insumo</th><th>Gramos totales</th><th>KG a sumar</th></tr></thead><tbody id="cv-pre-totals"></tbody></table></div>
+    <h3 class="cv-pre-sectiontitle">SAP al que se agregará cada insumo</h3>
+    <div class="cv-pre-mapping" id="cv-pre-mapping"></div>
+    <div class="cv-pre-actions"><button id="cv-pre-undo" class="cv-pre-undo" type="button">↶ Deshacer último registro de pre-ensambles</button><button id="cv-pre-apply" class="cv-pre-apply" type="button" disabled>＋ Sumar al inventario (KG)</button></div>
+    <div class="cv-pre-message" id="cv-pre-message" role="status" aria-live="polite"></div>
+    <p class="cv-pre-footer">Solo se suman los insumos de las recetas indicadas; no se registra una existencia de los productos terminados. Los insumos que no estén en el Excel inicial podrán incorporarse desde el catálogo GitHub, con confirmación previa. Verifica los SAP antes de registrar.</p>
+  </section>
+</div>
   <div class="toast" role="status" aria-live="polite" id="toast"></div>
   <script>
   window.cvPrimaryUnit = function(p){
@@ -3634,11 +3662,167 @@ root.MerchReader={read:readMerch,readPdf,fromRows};
     $('reset-btn').addEventListener('click',resetCounts);
     $('timer-toggle').addEventListener('click',toggleTimer);
   }
+
+  /* V32 - Conversión de pre-ensambles a insumos en KG, validada antes de registrar. */
+  function initPreassemblies(){
+    const recipes=[
+      {key:'croissant',name:'Croissant de jamón y queso',ingredients:{cheese:20,ham:55}},
+      {key:'spanish',name:'Baguette española',ingredients:{cheese:25,chorizo:40}},
+      {key:'classic',name:'Baguette clásica',ingredients:{cheese:25,ham:75}},
+      {key:'supreme',name:'Baguette suprema',ingredients:{cheese:25,chorizo:17,ham:55,loin:25}}
+    ];
+    const ingredients=[
+      {key:'cheese',name:'Queso Gouda',sap:'149469'},
+      {key:'ham',name:'Jamón / pechuga ahumada',sap:'149463'},
+      {key:'chorizo',name:'Chorizo Pamplona',sap:'149438'},
+      {key:'loin',name:'Lomo canadiense',sap:'149623'}
+    ];
+    const modal=$('cv-pre-modal'), itemEl=$('cv-pre-items'), mappingEl=$('cv-pre-mapping'), totalsEl=$('cv-pre-totals');
+    const msg=$('cv-pre-message'),apply=$('cv-pre-apply'),undo=$('cv-pre-undo');
+    const counts=Object.fromEntries(recipes.map(r=>[r.key,0]));
+    const mapping=Object.fromEntries(ingredients.map(i=>[i.key,i.sap]));
+    function close(){modal.hidden=true;}
+    function notice(message,error=false){msg.textContent=message;msg.classList.toggle('error',error);}
+    function totals(){
+      return Object.fromEntries(ingredients.map(i=>[i.key,recipes.reduce((n,r)=>n+counts[r.key]*(r.ingredients[i.key]||0),0)]));
+    }
+    const numberText=n=>Number(n).toLocaleString('es-MX',{maximumFractionDigits:3});
+    function target(sap){
+      const original=state?.products.find(p=>String(p.code||'').trim()===sap);
+      const cloud=window.CVCloud?.items?.find(p=>String(p.code||'').trim()===sap);
+      return {original,cloud};
+    }
+    function renderPre(){
+      const grams=totals();
+      totalsEl.replaceChildren();
+      for(const ing of ingredients){
+        const tr=document.createElement('tr');
+        tr.className=grams[ing.key]?'':'cv-pre-zero';
+        for(const label of [ing.name,numberText(grams[ing.key])+' g',numberText(grams[ing.key]/1000)+' KG']){
+          const td=document.createElement('td');td.textContent=label;tr.append(td);
+        }
+        totalsEl.append(tr);
+        const small=$('cv-pre-map-'+ing.key);
+        if(small){
+          const sap=String(mapping[ing.key]||'').trim();
+          const p=target(sap);
+          small.textContent=p.original?`${p.original.name||p.original.description} · ${p.original.unit||'PZA'} · Excel cargado`:
+            p.cloud?`${p.cloud.name||p.cloud.description} · Se incorporará desde catálogo en KG si lo confirmas.`:
+            'SAP no encontrado en el Excel inicial ni en el catálogo disponible.';
+        }
+      }
+      const enabled=ingredients.some(i=>grams[i.key]>0);
+      apply.disabled=!enabled||!state||Boolean(state.completedAt);
+      const last=state?.actions?.at(-1)?.batchId;
+      undo.disabled=!last||!String(last).startsWith('pre-');
+      if(!state) notice('Primero carga el Excel inicial de inventario para registrar insumos.',true);
+      else if(state.completedAt)notice('Este inventario está finalizado. Debes reabrirlo antes de sumar pre-ensambles.',true);
+      else if(!enabled)notice('Introduce la cantidad de al menos un pre-ensamble para calcular sus ingredientes.');
+      else notice('Revisa los insumos y sus SAP antes de sumar. Los valores ya están expresados en KG.');
+    }
+    for(const r of recipes){
+      const div=document.createElement('div');div.className='cv-pre-item';
+      const h=document.createElement('h3');h.textContent=r.name;
+      const p=document.createElement('p');p.className='cv-pre-per';p.textContent='Por ensamble: '+ingredients.filter(i=>r.ingredients[i.key]).map(i=>`${i.name}: ${r.ingredients[i.key]} g`).join(' · ');
+      const label=document.createElement('label');label.textContent='Cantidad de pre-ensambles';
+      const input=document.createElement('input');input.id='cv-pre-count-'+r.key;input.type='number';input.inputMode='numeric';input.min='0';input.max='100000';input.step='1';input.value='0';input.setAttribute('aria-label','Cantidad de '+r.name);
+      input.addEventListener('input',()=>{
+        const raw=input.value;const value=Number(raw);
+        counts[r.key]=(raw!==''&&Number.isSafeInteger(value)&&value>=0&&value<=100000)?value:0;
+        renderPre();
+      });
+      label.append(input);div.append(h,p,label);itemEl.append(div);
+    }
+    for(const i of ingredients){
+      const box=document.createElement('div');box.className='cv-pre-map';
+      const label=document.createElement('label');label.textContent=i.name+' · Código SAP';
+      const inp=document.createElement('input');inp.value=i.sap;inp.id='cv-pre-sap-'+i.key;inp.inputMode='numeric';inp.maxLength=12;inp.autocomplete='off';
+      inp.addEventListener('input',()=>{mapping[i.key]=inp.value.trim();render()});
+      const small=document.createElement('small');small.id='cv-pre-map-'+i.key;
+      box.append(label,inp,small);mappingEl.append(box);
+    }
+    function prepare(){
+      if(!state) throw Error('Primero carga el Excel inicial.');
+      if(state.completedAt)throw Error('Reabre el inventario antes de sumar insumos.');
+      for(const r of recipes){
+        const input=$('cv-pre-count-'+r.key),value=Number(input.value);
+        if(!Number.isSafeInteger(value)||value<0||value>100000||input.value.trim()==='')throw Error('Revisa la cantidad de '+r.name+': debe ser un entero de 0 a 100,000.');
+        counts[r.key]=value;
+      }
+      const grams=totals();
+      const used=ingredients.filter(i=>grams[i.key]>0);
+      if(!used.length)throw Error('Ingresa al menos un pre-ensamble.');
+      if(new Set(used.map(i=>mapping[i.key])).size!==used.length)throw Error('Dos ingredientes tienen el mismo SAP. Verifica las asignaciones antes de continuar.');
+      const selected=[];
+      for(const i of used){
+        const sap=String(mapping[i.key]||'').trim();
+        if(!/^\d{5,10}$/.test(sap))throw Error('SAP inválido de '+i.name+'.');
+        const found=target(sap);
+        if(!found.original&&!found.cloud)throw Error('No se encontró el SAP '+sap+' ('+i.name+') en el stock ni en GitHub. Verifica el código o carga el catálogo.');
+        if(found.original && !/^(KG|KGS|KILOGRAMOS?)$/i.test(String(found.original.unit||'').trim())){
+          throw Error('El SAP '+sap+' ('+i.name+') tiene unidad '+(found.original.unit||'no definida')+' en el Excel. Selecciona un artículo en KG; no convertiré piezas a kilogramos automáticamente.');
+        }
+        selected.push({i,sap,grams:grams[i.key],...found});
+      }
+      return selected;
+    }
+    apply.addEventListener('click',()=>{
+      let items;
+      try{items=prepare();}catch(error){notice(error.message,true);return;}
+      const details=items.map(x=>`${x.i.name}: ${numberText(x.grams/1000)} KG → SAP ${x.sap}${x.original?'':' (agregar desde GitHub)'}`).join('\n');
+      const newItems=items.filter(x=>!x.original);
+      const extra=newItems.length?`\n\nSe agregarán ${newItems.length} artículos del catálogo maestro a este inventario en unidad KG.`:'';
+      if(!confirm('¿Confirmas la suma de insumos de los pre-ensambles?\n\n'+details+extra+'\n\nSe registrarán movimientos de inventario que podrás revisar en el historial.'))return;
+      const id='pre-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
+      const at=new Date().toISOString();
+      for(const item of items){
+        let p=item.original;
+        if(!p){
+          const c=item.cloud;
+          p={id:'pre-cloud-'+item.sap+'-'+Date.now(),code:item.sap,name:c.name||c.description||item.i.name,description:c.description||c.name||item.i.name,family:c.family||'Insumos',unit:'KG',sku:c.sku||'',skuPos:c.skuPos||'',skuPosCodes:[...(c.skuPosCodes||[])],skuDia:c.skuDia||'',cloudFields:c.fields||{},origin:'cloud',totalsMilli:{piece:0,source:0},history:[]};
+          state.products.push(p);
+        }
+        // 1 g = 0.001 kg; inventario guarda las unidades en milésimas.
+        // Por ello, los gramos corresponden exactamente al incremento en milésimas de KG.
+        const milli=item.grams;
+        if(!Number.isSafeInteger(p.totalsMilli.source+milli)) {notice('Se excedió el máximo permitido de KG para SAP '+p.code,true);return;}
+        p.totalsMilli.source+=milli;
+        p.history.push({id:id+'-'+item.i.key,milli,at,unitKey:'source',batchId:id,source:'preensambles'});
+        state.actions.push({id:id+'-'+item.i.key,productId:p.id,milli,at,unitKey:'source',batchId:id,source:'preensambles'});
+      }
+      startTimer();save();
+      for(const r of recipes){counts[r.key]=0;$('cv-pre-count-'+r.key).value='0';}
+      notice('Se registraron '+items.length+' insumos correctamente, en kilogramos.');
+      setFamilyOptions([...new Set(state.products.map(p=>p.family))].sort((a,b)=>a.localeCompare(b,'es-MX')));
+      renderPre();render();notice('Insumos sumados correctamente. Puedes revisar el historial o deshacer el último registro.');toast('Pre-ensambles aplicados al inventario general (KG).');
+    });
+    undo.addEventListener('click',()=>{
+      const latest=state?.actions?.at(-1)?.batchId;
+      if(!latest||!latest.startsWith('pre-')){notice('No hay un registro reciente de pre-ensambles que puedas deshacer.',true);return;}
+      const actions=state.actions.filter(a=>a.batchId===latest);
+      if(!actions.length)return;
+      for(const a of actions){const p=productById(a.productId);if(!p||p.totalsMilli.source<a.milli){notice('No se puede deshacer: el inventario ya cambió para uno de los insumos.',true);return;}}
+      if(!confirm('¿Deshacer el último registro de pre-ensambles? Se restarán sus KG de los insumos y desaparecerán esos movimientos del historial.'))return;
+      for(const a of actions){const p=productById(a.productId);p.totalsMilli.source-=a.milli;p.history=p.history.filter(h=>h.id!==a.id);}
+      state.actions=state.actions.filter(a=>a.batchId!==latest);
+      save();renderPre();render();notice('Se deshizo el último registro de pre-ensambles.');toast('Registro de pre-ensambles revertido.');
+    });
+    $('cv-pre-open').addEventListener('click',()=>{
+      $('daily-drawer').classList.remove('open');$('daily-drawer-shade').hidden=true;$('daily-menu-button').setAttribute('aria-expanded','false');
+      modal.hidden=false;renderPre();
+      window.CVCloud?.ready?.then(()=>{if(!modal.hidden)renderPre()});
+    });
+    $('cv-pre-close').addEventListener('click',close);
+    modal.addEventListener('click',e=>{if(e.target===modal)close()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close()});
+    renderPre();
+  }
+
   window.CVSecret={match:cvEggMatch,play:cvEggPlay};
   window.CVPhysicalGeneral={read:()=>state?{filename:state.filename,products:state.products.map(p=>({code:p.code,name:p.name,description:p.description,family:p.family,origin:p.origin||'excel',unit:p.unit,primaryUnit:window.cvPrimaryUnit(p)}))}:null};
   restore();
   if (state) setFamilyOptions([...new Set(state.products.map(p=>p.family))].sort((a,b)=>a.localeCompare(b,'es-MX')));
-  wire(); render();
+  wire(); render(); initPreassemblies();
   setInterval(()=>{if(state&&!document.hidden)renderTimer();},1000);
 })();
 
