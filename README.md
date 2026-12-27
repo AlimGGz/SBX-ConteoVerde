@@ -1,34 +1,38 @@
-# ConteoVerde V33 · Esmeralda
+# ConteoVerde V34 · Amatista
 
-Esta versión incorpora dos cambios visuales y estadísticos; conserva todas las funciones de V32.
+Aplicación de inventario para GitHub Pages. Conserva las funcionalidades de V33 Esmeralda y agrega la modalidad de conteo **Por peso KG**.
 
-## 1. Referencia del último inventario en cero
+## Publicación
 
-En el **Paso 3**, el recuadro grande **Total contado por unidad** cambia a un naranja muy suave solamente cuando el `previousStock.amount` leído del Excel inicial es numéricamente igual a **0**. No cambia por que el conteo actual sea cero. Sin dato previo, o cuando la referencia es positiva, permanece el verde. El texto pequeño de referencia continúa indicando si se usó **Inv. Inicial** o **Inv. Final** y la fecha del corte. Funciona también con modo oscuro.
+Sube **en la misma carpeta** de tu repositorio GitHub Pages:
 
-## 2. Estadísticas de visitas en el pie de la aplicación
+- `index.html` — aplicación completa.
+- `item_pesos.xlsx` — tabla de medida en kilogramos; hoja `Normalizados`, columnas `SAP`, `ITEM`, `Medida`.
+- `Catalogo Micros_WOE.xlsx` — catálogo maestro de productos.
+- `OPS Directorio.xlsm` — directorio para búsqueda de almacenes.
 
-La parte inferior muestra dos métricas:
+Luego actualiza la página (Ctrl + Shift + R). El listado de pesos se lee automáticamente de GitHub; en **Menú → Actualizar pesos (KG)** se puede actualizar si reemplazas el archivo en el repositorio. Se guarda una copia en el navegador para seguir consultando los pesos sin conexión. Al actualizar el archivo, no se borran los conteos previos.
 
-- **Visitas**: número de sesiones del navegador reportadas al servicio. Cada sesión de pestaña cuenta una vez, por lo que recargar repetidamente no la incrementa.
-- **Dispositivos aproximados**: el navegador anota localmente que ese dispositivo/perfil ya se contabilizó. Una persona puede usar varios dispositivos y varios usuarios pueden compartir uno; **no representa personas únicas verificadas**.
+## Cómo contar por peso
 
-Las dos métricas son globales para la **misma URL publicada** y comienzan desde V33. No incluyen retrospectivamente visitas anteriores. Se usa [Count API (mileshilliard.com)](https://countapi.mileshilliard.com/), un servicio de terceros sin cuentas ni claves; sus valores públicos pueden ser consultados o manipulados por terceros, por lo que son **orientativos, no una auditoría**. Al consultar ese servicio el navegador le hace una petición HTTPS estándar (el proveedor podría ver metadatos de conexión como dirección IP). No se transmiten nombres, datos de inventario, SAP, CC ni credenciales. Si la red, una política corporativa o un bloqueador impiden llegar al servicio, aparece **No disp.** sin interrumpir el conteo. El contador global no se activa al probar en localhost o HTTP.
+1. Antes de un inventario nuevo, actualiza el Excel principal del reporte de inventario. Si estás continuando uno empezado, primero respalda tu trabajo.
+2. Selecciona un producto con medida disponible del Excel de pesos.
+3. En **UNIDAD PARA ESTE CONTEO**, elige **⚖ Por peso KG**.
+4. Pesa el total del producto e introduce el peso **en kilogramos**. Ejemplo: `0.0368`.
+5. Pulsa **+ Sumar**. La aplicación divide los KG pesados entre la medida de `item_pesos.xlsx`. Para artículos ordinarios, redondea hacia arriba a la unidad completa siguiente. Para jarabes y bases con medida válida, suma con hasta 3 decimales.
+6. El resultado se añade a la cantidad habitual del producto (PZA / BOL / PQT / REB), no a la segunda columna KG del reporte. El historial indica que el movimiento proviene de un pesaje y conserva el peso medido.
 
-El uso de `Borrar información` **no borra** las estadísticas globales ni la marca que impide duplicar los dispositivos. Al borrar el almacenamiento del navegador o abrir en modo incógnito, puede contarse como un nuevo dispositivo.
+**Ejemplo**: Vaso 4OZ SAP 149449 (medida 0.00368 KG). Pesaje 0.0368 KG ÷ 0.00368 = 10 vasos. Un pesaje 0.037 KG produce 11 vasos (redondeo hacia arriba).
 
-## 3. Nombre de la versión
+**Jarabes**: La fila sin SAP «Todos los jarabes en presentación de 1 litro» se utiliza únicamente en artículos cuyo nombre contiene «jarabe» o «syrup» **y** la presentación indica `1 L`, `1 LT`, `1 litro` o `1000 ML`. Su medida es 1.42 KG. Se admiten fracciones hasta tres decimales.
 
-**V33 · Esmeralda**. A partir de esta versión cada actualización recibirá un nombre de mineral o piedra preciosa.
+**Medidas ausentes**: Algunas filas de `item_pesos.xlsx` tienen `Medida` vacía, incluida la fila de bases Frappuccino SAP 149789 / 149790. No se inventa el peso: la tercera opción no aparece para esos artículos mientras no tengan una medida válida. Una vez actualices el Excel en GitHub con el peso, también podrán usar el cómputo decimal.
 
-## Publicación en GitHub Pages
+**Seguridad**: Confirma la etiqueta SAP y la presentación del artículo antes de usar pesajes. La función no altera las otras formas de sumar ni las unidades de otros productos. Para deshacer una suma por peso usa **Deshacer último** del artículo.
 
-Sube a la misma carpeta publicada:
+## Diagnóstico
 
-1. `index.html` (obligatorio)
-2. `Catalogo Micros_WOE.xlsx` (catálogo maestro)
-3. `OPS Directorio.xlsm` (opcional, para el buscador de almacenes)
-
-Recarga tu página con **Ctrl + Shift + R**. El contador iniciará en **0** en una página sin visitas registradas y comenzará a aumentar con nuevas sesiones y dispositivos. La disponibilidad del servicio externo no puede garantizarse desde un dispositivo particular.
-
-**Aviso corporativo:** estos archivos pueden ser públicos si tu repositorio y tu GitHub Pages lo son. Verifica que la publicación del directorio y catálogo esté autorizada.
+- Si no aparece «Por peso KG», verifica el SAP del producto, la celda Medida y que `item_pesos.xlsx` esté en GitHub Pages.
+- Si el aviso de pesos indica error, confirma que el archivo se llame exactamente `item_pesos.xlsx` y exista en la misma carpeta de `index.html`.
+- Recarga la página con Ctrl + Shift + R y usa **Actualizar pesos (KG)**.
+- El redondeo hacia arriba solo se aplica a los artículos no identificados como jarabes o bases; los jarabes y bases se contabilizan en decimales cuando hay medida válida.
