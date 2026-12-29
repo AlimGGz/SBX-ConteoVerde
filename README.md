@@ -1,48 +1,58 @@
-# ConteoVerde V35 · Zafiro
+# ConteoVerde V36 · Rubí
 
-Aplicación de inventario para GitHub Pages. Conserva las funcionalidades de V34 Amatista y corrige el reconocimiento de jarabes y bases para **Por peso KG**.
+Aplicación completa de inventario para GitHub Pages. Mantiene las funciones de V35 · Zafiro y agrega **lectura continua de códigos QR con SAP** desde el buscador.
 
-## Publicación
+## Qué cambió
 
-Sube **en la misma carpeta** de tu repositorio GitHub Pages:
+- Se retiraron **Actualizar pesos (KG)** y el estado de actualización del menú de herramientas. Esto **no desactiva Por peso KG**: la aplicación sigue leyendo `item_pesos.xlsx` automáticamente al entrar, y mantiene la regla fija de **1.42 KG** para todos los jarabes. Las bases sin medida continúan bloqueadas para pesaje.
+- Hay un **botón de cámara** al lado del buscador del inventario general y del buscador de los Conteos diarios (Alimentos, Leches y Vasos).
+- **Primera pulsación:** solicita permiso y mantiene la cámara encendida. **Segunda pulsación:** apaga la cámara y libera el dispositivo. En la vista flotante también hay un botón «Apagar».
+- El video se muestra en una ventana **movible**: arrastra su cabecera si tapa los botones del Paso 3.
+- Cada QR que contenga un **SAP** selecciona el producto del Excel inicial y lleva al **Paso 3 · Contabilizar**. La cámara **permanece encendida**, lista para otro QR.
+- Si el SAP está solo en el Catálogo GitHub, aparece en la búsqueda con **+ Agregar** para incorporarlo explícitamente; no se agrega sin confirmación.
+- Si estás en un Conteo diario iniciado, el QR selecciona su producto en esa lista. Si no pertenece a la categoría, no inventa ni agrega un producto automáticamente.
+- Un QR **no suma ni resta cantidades**; siempre hay que ingresar la cantidad y pulsar «Sumar».
+- Se evita repetir continuamente el mismo QR que sigue frente a la cámara; para volver a leerlo, aléjalo un instante y vuelve a apuntar.
 
-- `index.html` — aplicación completa.
-- `item_pesos.xlsx` — tabla de medida en kilogramos; hoja `Normalizados`, columnas `SAP`, `ITEM`, `Medida`.
-- `Catalogo Micros_WOE.xlsx` — catálogo maestro de productos.
-- `OPS Directorio.xlsm` — directorio para búsqueda de almacenes.
+## Publicación en GitHub Pages
 
-Luego actualiza la página (Ctrl + Shift + R). El listado de pesos se lee automáticamente de GitHub; en **Menú → Actualizar pesos (KG)** se puede actualizar si reemplazas el archivo en el repositorio. Se guarda una copia en el navegador para seguir consultando los pesos sin conexión. Al actualizar el archivo, no se borran los conteos previos.
+Coloca estos archivos en la **misma carpeta** desde la que publicas GitHub Pages:
 
-## Cómo contar por peso
+- `index.html` — aplicación V36 · Rubí.
+- `Catalogo Micros_WOE.xlsx` — catálogo maestro, hoja `SAP`.
+- `OPS Directorio.xlsm` — directorio de almacenes, columnas A, B y AP.
+- `item_pesos.xlsx` — equivalencias para «Por peso KG».
 
-1. Antes de un inventario nuevo, actualiza el Excel principal del reporte de inventario. Si estás continuando uno empezado, primero respalda tu trabajo.
-2. Selecciona un producto con medida disponible del Excel de pesos.
-3. En **UNIDAD PARA ESTE CONTEO**, elige **⚖ Por peso KG**.
-4. Pesa el total del producto e introduce el peso **en kilogramos**. Ejemplo: `0.0368`.
-5. Pulsa **+ Sumar**. La aplicación divide los KG pesados entre la medida de `item_pesos.xlsx`. Para artículos ordinarios, redondea hacia arriba a la unidad completa siguiente. Para jarabes y bases con medida válida, suma con hasta 3 decimales.
-6. El resultado se añade a la cantidad habitual del producto (PZA / BOL / PQT / REB), no a la segunda columna KG del reporte. El historial indica que el movimiento proviene de un pesaje y conserva el peso medido.
+**Para actualizar una instalación que ya tiene los tres archivos de datos, solo es necesario reemplazar `index.html`.** Actualiza la página con `Ctrl + Shift + R` o borra la caché si sigue mostrando una versión anterior. Comprueba la insignia **V36 · RUBÍ**.
 
-**Ejemplo**: Vaso 4OZ SAP 149449 (medida 0.00368 KG). Pesaje 0.0368 KG ÷ 0.00368 = 10 vasos. Un pesaje 0.037 KG produce 11 vasos (redondeo hacia arriba).
+**Aviso de datos:** GitHub Pages suele ser público. Comprueba la autorización de tu empresa para alojar el catálogo y directorio OPS antes de publicarlos.
 
-**Jarabes — regla fija**: Cualquier producto cuyo nombre contenga **JARABE** tiene la opción «Por peso KG», con un peso fijo de **1.42 KG por unidad**, sin importar si indica 1 L, 1.28 KG, BTE, CJ6, CJ12 u otra presentación. El usuario NO puede editar esa referencia en la aplicación. Ejemplo: 0.71 KG ÷ 1.42 KG = 0.5 unidades. Este valor es una regla operativa general solicitada, no una medición individual de cada presentación; valida su conveniencia antes de implementarla en conteos oficiales.
+## Operación recomendada en teléfono
 
-**Bases**: Solo SAP **149789** y **149790** son elegibles para «Por peso KG». Como el archivo `item_pesos.xlsx` no contiene un peso válido para esas dos bases, la opción se muestra pero no permite convertir ni sumar por peso. No se ofrece ninguna captura manual de peso de referencia. Para habilitarlas, es necesario actualizar su peso en `item_pesos.xlsx` y publicar ese archivo en GitHub.
+1. Antes de cada inventario nuevo, usa **Menú → Actualizar Excel** y carga el reporte de inventario vigente. **Actualizar lista Merch** no sustituye este paso. Si continúas un inventario anterior, exporta un respaldo antes de reemplazar el Excel.
+2. Abre el inventario y pulsa el **icono de cámara** junto a «Buscar por nombre, SAP, DIA o SKU POS…».
+3. Concede acceso a la cámara cuando el navegador lo solicite. La vista de cámara permanecerá encendida.
+4. Apunta al QR de la etiqueta; debe codificar el SAP, por ejemplo `162528`. También se aceptan textos como `SAP: 162528`.
+5. Comprueba el producto seleccionado en **Paso 3 · Contabilizar**. Captura la cantidad y pulsa **+ Sumar**. El QR no la suma por sí solo.
+6. Apunta a otro QR: el lector continúa activo y buscará el siguiente producto.
+7. Al finalizar, pulsa de nuevo el icono de cámara o **✕ Apagar** en la ventana flotante. El uso de cámara termina al salir de la página.
 
-**Seguridad**: Confirma la etiqueta SAP y la presentación del artículo antes de usar pesajes. La función no altera las otras formas de sumar ni las unidades de otros productos. Para deshacer una suma por peso usa **Deshacer último** del artículo.
+## Compatibilidad y solución de problemas
 
-## Diagnóstico
+- **Se requiere HTTPS** o `localhost` para utilizar la cámara; GitHub Pages proporciona HTTPS.
+- **Android:** se recomienda Chrome actualizado. Primero se intenta el lector QR nativo del navegador (`BarcodeDetector`). Si no está disponible, la aplicación intenta cargar un lector de respaldo `jsQR` desde el servicio CDN `cdn.jsdelivr.net`; eso requiere conexión y puede estar bloqueado en redes corporativas. En tal caso, la búsqueda manual sigue disponible.
+- **«Permiso denegado»**: permite la cámara en los ajustes de privacidad del sitio, cierra aplicaciones que usen la cámara y vuelve a pulsar el icono.
+- **Cámara negra o congelada**: comprueba que otra aplicación no esté usando la cámara, cierra y vuelve a abrir el escáner, y reinicia Chrome si hace falta.
+- **QR sin SAP válido**: debe contener un SAP de 5 a 8 dígitos; los QR de enlaces u otros datos no se interpretan automáticamente como SAP.
+- **SAP no encontrado**: confirma que el producto esté en el Excel principal o en el Catálogo GitHub publicado. Si está solo en el catálogo, usa **+ Agregar**.
+- **La ventana tapa un botón**: mueve la ventana flotante arrastrando su cabecera.
+- **Cuenta cero tras escanear**: es correcto hasta que el usuario registre una cantidad con **+ Sumar**.
+- **Conteo diario**: inicia primero una sesión y luego escanea; un QR que no corresponda a la lista no crea movimientos.
 
-- Si no aparece «Por peso KG», verifica el SAP del producto, la celda Medida y que `item_pesos.xlsx` esté en GitHub Pages.
-- Si el aviso de pesos indica error, confirma que el archivo se llame exactamente `item_pesos.xlsx` y exista en la misma carpeta de `index.html`.
-- Recarga la página con Ctrl + Shift + R y usa **Actualizar pesos (KG)**.
-- El redondeo hacia arriba solo se aplica a los artículos no identificados como jarabes o bases; los jarabes y bases se contabilizan en decimales cuando hay medida válida.
+## Seguridad y privacidad
 
+El video se procesa dentro del navegador del usuario y no se carga a un servidor de ConteoVerde. Si el navegador no dispone de un lector QR nativo, puede descargarse el código del lector de respaldo a través del CDN indicado. Al apagar la cámara, ConteoVerde detiene las pistas de video (`MediaStreamTrack.stop()`). El uso continuado de la cámara aumenta el consumo de batería.
 
-## Actualización V35 · Zafiro — regla fija para todos los jarabes
+## Compatibilidad funcional
 
-- **Todo artículo que contenga «JARABE»** permite contar por peso y utiliza **1.42 KG por unidad**, siempre, independientemente de la presentación o de medidas locales anteriores.
-- **Solo dos bases** tienen la opción habilitada: SAP **149789** y **149790**. Si no hay un peso positivo en `item_pesos.xlsx`, no se puede sumar por peso; se debe usar el conteo normal.
-- No hay ninguna casilla para editar ni guardar una medida de referencia desde ConteoVerde.
-- Jarabes y bases con medida válida admiten hasta tres decimales; el resto de artículos medidos en KG siguen redondeando hacia arriba.
-- Si se quiere habilitar el pesaje de las bases, se debe incorporar el peso de cada unidad al Excel publicado en GitHub y pulsar **Actualizar pesos (KG)**.
-- Para esta actualización basta reemplazar `index.html`. `item_pesos.xlsx`, el catálogo y el directorio se mantienen sin cambios.
+Se conservan la búsqueda por SAP/SKU POS, conteos diarios con caducidad, conteo físico PDF/Excel, dictado con y sin voz, temporizador, referencia de inventario anterior, opción Por peso KG, pre-ensambles, sumar conteos, directorio de almacenes, modo oscuro e historiales.
